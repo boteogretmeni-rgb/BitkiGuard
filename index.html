@@ -130,7 +130,7 @@ small{color:#b5cbb6}
  <button class="gold" onclick="start()">▶ Maceraya Başla</button>
  <button onclick="show('help')">🎮 Nasıl Oynanır?</button>
  <button onclick="openGuide()">📖 Bitki Ansiklopedisi</button>
- <small>Eğitici macera oyunu • Sürüm 2.7</small>
+ <small>Eğitici macera oyunu • Sürüm 2.8</small>
 </section>
 
 <section id="help" class="menu hidden">
@@ -303,7 +303,7 @@ function drawRoom(){
 }
 
 const realisticPlants=new Image();
-realisticPlants.src='./bitkiler.png';
+realisticPlants.src='./plants.png';
 function drawPlant(p,i){
  ctx.save();ctx.translate(p.x,p.y);
  if(realisticPlants.complete && realisticPlants.naturalWidth>0){
