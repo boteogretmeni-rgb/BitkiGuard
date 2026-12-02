@@ -130,7 +130,7 @@ small{color:#b5cbb6}
  <button class="gold" onclick="start()">▶ Maceraya Başla</button>
  <button onclick="show('help')">🎮 Nasıl Oynanır?</button>
  <button onclick="openGuide()">📖 Bitki Ansiklopedisi</button>
- <small>Eğitici macera oyunu • Sürüm 4.0</small>
+ <small>Eğitici macera oyunu • Sürüm 4.1</small>
 </section>
 
 <section id="help" class="menu hidden">
@@ -251,7 +251,7 @@ function stageTwoPanel(message){
  document.getElementById('level').textContent='2';
  document.getElementById('xp').textContent=score+' XP';
  document.getElementById('message').textContent=message;
- if(done===5){show('between2');return;}
+ if(done===5){document.getElementById('details').innerHTML='<h2>Seviye 2 tamamlandı!</h2><button class="gold" onclick="startQuiz()">Seviye 3’e geç →</button>';return;}
  if(targetIndex<0)nextCat();
  const p=plants[targetIndex];
  document.getElementById('details').innerHTML='<h2>'+p.name+'</h2><small>'+p.latin+'</small><p>Kedi bu bitkiye yaklaşıyor! Zehir riskini değerlendir.</p><button class="danger" onclick="catDecision(true)">Hayır, dokunma! Güvenli alana taşı</button><button onclick="catDecision(false)">Zehirli değil</button><p>Gerçekte kedilerin hiçbir salon bitkisini yemesine izin verme.</p>';
@@ -303,6 +303,7 @@ function show(id){
  document.querySelectorAll("section").forEach(s=>s.classList.add("hidden"));
  document.getElementById(id).classList.remove("hidden");
  playing=id==="game";
+ window.scrollTo(0,0);
  Object.keys(keys).forEach(k=>delete keys[k]);
 }
 
@@ -499,8 +500,8 @@ function update(message=""){
   `;
  }
  if(done===5){
-  document.getElementById("finalScore").textContent=score+" XP kazandın!";
-  show("between1");
+  document.getElementById("details").innerHTML="<h2>Seviye 1 tamamlandı!</h2><button class=\"gold\" onclick=\"newStage(2)\">Seviye 2’ye geç →</button>";
+  document.getElementById("message").textContent="5/5 görev tamamlandı!";
  }
 }
 
