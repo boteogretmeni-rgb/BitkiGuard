@@ -130,7 +130,7 @@ small{color:#b5cbb6}
  <button class="gold" onclick="start()">▶ Maceraya Başla</button>
  <button onclick="show('help')">🎮 Nasıl Oynanır?</button>
  <button onclick="openGuide()">📖 Bitki Ansiklopedisi</button>
- <small>Eğitici macera oyunu • Sürüm 2.8</small>
+ <small>Eğitici macera oyunu • Sürüm 2.9</small>
 </section>
 
 <section id="help" class="menu hidden">
@@ -307,13 +307,13 @@ realisticPlants.src='./plants.png';
 function drawPlant(p,i){
  ctx.save();ctx.translate(p.x,p.y);
  if(realisticPlants.complete && realisticPlants.naturalWidth>0){
- const bounds=[[0,450],[450,910],[870,1220],[1190,1660],[1640,2112]];
- const [l,r]=bounds[p.type]||bounds[0],sw=(r-l)/2112*realisticPlants.naturalWidth;
- const sh=realisticPlants.naturalHeight;
- const h=125,w=h*sw/sh;
+ const bounds=[[0,.207],[.207,.414],[.414,.574],[.574,.782],[.782,1]];
+ const [l,r]=bounds[p.type]||bounds[0];
+ const sw=(r-l)*realisticPlants.naturalWidth,sh=realisticPlants.naturalHeight*.92;
+ const h=154,w=h*sw/sh;
  ellipse(4,25,34,9,'#49311e40');
  ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
- ctx.drawImage(realisticPlants,l/2112*realisticPlants.naturalWidth,0,sw,sh,-w/2,30-h,w,h);
+ ctx.drawImage(realisticPlants,l*realisticPlants.naturalWidth,realisticPlants.naturalHeight*.04,sw,sh,-w/2,30-h,w,h);
  }else{
  const grad=(x,y,x2,y2,stops)=>{const g=ctx.createLinearGradient(x,y,x2,y2);stops.forEach(([a,b])=>g.addColorStop(a,b));return g;};
  const shadow=ctx.createRadialGradient(5,24,2,5,24,39);shadow.addColorStop(0,'#49311e70');shadow.addColorStop(1,'#49311e00');ellipse(5,24,39,13,shadow);
