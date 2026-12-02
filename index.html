@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BitkiGuard - Yeşil Dedektif</title>
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: radial-gradient(ellipse at top, #426b48, #102b23);
+  color: #fff;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.menu {
+  width: 90%;
+  max-width: 650px;
+  text-align: center;
+  padding: 45px 25px;
+  background: rgba(15, 40, 30, 0.85);
+  border: 1px solid #bca56b;
+  border-radius: 25px;
+  box-shadow: 0 20px 70px #0005;
+}
+.logo {
+  font-size: 85px;
+}
+h1 {
+  font-size: clamp(36px, 8vw, 65px);
+  color: #e8ce91;
+  margin: 10px 0;
+}
+h2 {
+  letter-spacing: 5px;
+  color: #b4d6a4;
+}
+p {
+  line-height: 1.7;
+  color: #d0e0cc;
+}
+button {
+  display: block;
+  width: 85%;
+  max-width: 350px;
+  margin: 15px auto;
+  padding: 17px;
+  border: 1px solid #c6b17b;
+  border-radius: 12px;
+  background: #315e43;
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+button:hover {
+  background: #56835d;
+  transform: scale(1.04);
+}
+.primary {
+  background: #dfc48a;
+  color: #18382a;
+  font-weight: bold;
+}
+small {
+  color: #9eb6a1;
+}
+</style>
+</head>
+<body>
+
+<div class="menu" id="menu">
+  <div class="logo">🌿</div>
+  <h1>BitkiGuard</h1>
+  <h2>YEŞİL DEDEKTİF</h2>
+  <p>Bitkileri keşfet, gizli tehlikeleri belirle,
+  evcil dostlarını koru ve doğaya hayat ver!</p>
+
+  <button class="primary" onclick="startGame()">
+    ▶ Oyuna Başla
+  </button>
+
+  <button onclick="howToPlay()">
+    🎮 Nasıl Oynanır?
+  </button>
+
+  <button onclick="encyclopedia()">
+    📖 Bitki Ansiklopedisi
+  </button>
+
+  <small>Eğitici Bitki Macerası • Sürüm 1.0</small>
+</div>
+
+<script>
+function startGame() {
+  document.getElementById("menu").innerHTML = `
+    <div class="logo">🏡</div>
+    <h1>Bölüm 1</h1>
+    <h2>EVDEKİ GİZLİ TEHLİKE</h2>
+    <p>İlk görevin seni bekliyor!</p>
+    <p>Salon bitkilerini incele, zehirli olanları
+    belirle ve doğru şekilde sula.</p>
+    <button onclick="location.reload()">Ana Menü</button>
+  `;
+}
+
+function howToPlay() {
+  document.getElementById("menu").innerHTML = `
+    <h1>Nasıl Oynanır?</h1>
+    <p>🔍 Bitkileri incele.</p>
+    <p>⚠️ Zehirli bitkileri belirle.</p>
+    <p>🐈 Evcil hayvanları koru.</p>
+    <p>💧 Bitkileri ihtiyaçlarına göre sula.</p>
+    <p>🏆 Görevleri tamamla ve puan kazan.</p>
+    <button onclick="location.reload()">Ana Menü</button>
+  `;
+}
+
+function encyclopedia() {
+  document.getElementById("menu").innerHTML = `
+    <h1>Bitki Rehberi</h1>
+    <p>🌿 Difenbahya — Toksik</p>
+    <p>🌿 Deve tabanı — Toksik</p>
+    <p>🌿 Paşa kılıcı — Evcil hayvanlar için toksik</p>
+    <p>🌱 Kurdele çiçeği — Kedi ve köpekler için
+    genel olarak toksik değil</p>
+    <button onclick="location.reload()">Ana Menü</button>
+  `;
+}
+</script>
+
+</body>
+</html>
