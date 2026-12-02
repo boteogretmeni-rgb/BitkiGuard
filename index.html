@@ -130,7 +130,7 @@ small{color:#b5cbb6}
  <button class="gold" onclick="start()">▶ Maceraya Başla</button>
  <button onclick="show('help')">🎮 Nasıl Oynanır?</button>
  <button onclick="openGuide()">📖 Bitki Ansiklopedisi</button>
- <small>Eğitici macera oyunu • Sürüm 2.9</small>
+ <small>Eğitici macera oyunu • Sürüm 3.0</small>
 </section>
 
 <section id="help" class="menu hidden">
@@ -310,7 +310,7 @@ function drawPlant(p,i){
  const bounds=[[0,.207],[.207,.414],[.414,.574],[.574,.782],[.782,1]];
  const [l,r]=bounds[p.type]||bounds[0];
  const sw=(r-l)*realisticPlants.naturalWidth,sh=realisticPlants.naturalHeight*.92;
- const h=154,w=h*sw/sh;
+ const h=208,w=h*sw/sh;
  ellipse(4,25,34,9,'#49311e40');
  ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
  ctx.drawImage(realisticPlants,l*realisticPlants.naturalWidth,realisticPlants.naturalHeight*.04,sw,sh,-w/2,30-h,w,h);
