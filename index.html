@@ -130,7 +130,7 @@ small{color:#b5cbb6}
  <button class="gold" onclick="start()">▶ Maceraya Başla</button>
  <button onclick="show('help')">🎮 Nasıl Oynanır?</button>
  <button onclick="openGuide()">📖 Bitki Ansiklopedisi</button>
- <small>Eğitici macera oyunu • Sürüm 2.5</small>
+ <small>Eğitici macera oyunu • Sürüm 2.6</small>
 </section>
 
 <section id="help" class="menu hidden">
@@ -275,56 +275,31 @@ function text(t,x,y,size,color){
 }
 
 function drawRoom(){
- rect(0,0,800,540,"#d5b38d");
- for(let y=110;y<540;y+=30){
-  line(0,y,800,y,"#bd9975",1);
-  for(let x=(y%60?0:70);x<800;x+=140)
-   line(x,y,x,y+30,"#bd9975",1);
- }
- rect(0,0,800,110,"#dce6d2");
- rect(0,102,800,10,"#f6eedf");
- rounded(300,12,200,84,4,"#faf7ec");
- rect(309,20,182,67,"#a5d4df");
- line(400,20,400,87,"#fff",5);
- line(309,54,491,54,"#fff",5);
-
- // Kanepe
- rounded(235,190,330,110,18,"#426f5b");
- rounded(250,200,300,45,12,"#7ba38a");
- rounded(260,250,135,38,10,"#91b49a");
- rounded(405,250,135,38,10,"#91b49a");
- rounded(268,208,42,35,8,"#d9b477");
- rounded(485,208,42,35,8,"#e8ddbd");
-
- // Hali ve sehpa
- rounded(210,320,380,170,35,"#b99f7c");
- rounded(220,330,360,150,30,"#e8dbc3");
- ellipse(400,350,75,30,"#ad9879");
- ellipse(400,340,75,30,"#855e40");
- ellipse(400,335,68,25,"#b58a61");
- rect(380,320,40,22,"#f2e8ce");
- line(400,320,400,342,"#9a876c",2);
-
- // Guvenli bitki alani
- rounded(590,15,190,75,10,"#638b79");
- text("GÜVENLİ ALAN",685,39,13,"#ffffff");
- text("Korunaklı bitki bölmesi",685,60,10,"#ffffff");
-
- // Kedi
- ellipse(510,435,28,8,"#bca486");
- ellipse(510,420,24,15,"#cf9459");
- ellipse(490,405,15,15,"#e4b47c");
- ctx.fillStyle="#e4b47c";
- ctx.beginPath();
- ctx.moveTo(477,397);
- ctx.lineTo(477,380);
- ctx.lineTo(490,392);
- ctx.lineTo(503,380);
- ctx.lineTo(504,399);
- ctx.fill();
- ellipse(485,405,2,3,"#343a30");
- ellipse(495,405,2,3,"#343a30");
- line(530,420,545,400,"#cf9459",7);
+ const g=(x,y,X,Y,stops)=>{let a=ctx.createLinearGradient(x,y,X,Y);stops.forEach(([p,v])=>a.addColorStop(p,v));return a;};
+ rect(0,0,800,540,g(0,110,0,540,[[0,'#b89470'],[1,'#e3c39b']]));
+ for(let y=110;y<540;y+=30){for(let x=(y%60?0:-70);x<800;x+=140){rect(x,y,139,29,g(x,y,x,y+30,[[0,'#d9b58a'],[.5,'#cba477'],[1,'#b88e63']]));for(let k=0;k<7;k++){let yy=y+3+k*4;ctx.beginPath();ctx.moveTo(x,yy);ctx.bezierCurveTo(x+40,yy+Math.sin(k+x)*3,x+90,yy-2,x+139,yy);ctx.strokeStyle=k%2?'#8d60332b':'#fff2cb40';ctx.lineWidth=.65;ctx.stroke();}}}
+ rect(0,0,800,110,g(0,0,0,110,[[0,'#e8e9dc'],[1,'#a9b8a3']]));rect(0,102,800,10,g(0,102,0,112,[[0,'#faf4e6'],[1,'#a79b87']]));
+ rounded(294,8,212,91,5,'#87988a');rounded(300,12,200,84,4,'#faf7ec');rect(309,20,182,67,g(309,20,491,87,[[0,'#7cb5d0'],[.7,'#d7e8df'],[1,'#a4c5a2']]));
+ for(let k=0;k<5;k++)ellipse(320+k*37,86,25,12,'#779b8270');
+ line(400,20,400,87,'#fff8e9',5);line(309,54,491,54,'#fff8e9',5);
+ ctx.save();ctx.beginPath();ctx.moveTo(309,110);ctx.lineTo(491,110);ctx.lineTo(680,400);ctx.lineTo(205,400);ctx.closePath();ctx.fillStyle=g(0,110,0,400,[[0,'#fff4be48'],[1,'#fff4be00']]);ctx.fill();ctx.restore();
+ rounded(229,202,342,112,22,'#503d2c45');rounded(235,190,330,110,18,g(235,190,235,300,[[0,'#729a82'],[.5,'#426d58'],[1,'#294b40']]));
+ rounded(250,200,300,45,12,g(250,200,250,245,[[0,'#a0bba2'],[1,'#608570']]));
+ for(let x of [260,405]){rounded(x,250,135,38,10,g(x,250,x,288,[[0,'#a5c0a6'],[.8,'#769a80'],[1,'#537560']]));line(x+9,283,x+126,283,'#466b58',1);}
+ for(let x of [237,541])rounded(x,220,22,72,9,g(x,220,x+22,220,[[0,'#557b64'],[.5,'#94b49a'],[1,'#3d6451']]));
+ for(let [x,col] of [[268,'#d6ae73'],[485,'#e8ddbd']]){rounded(x+2,212,42,35,8,'#334c3b55');rounded(x,208,42,35,8,g(x,208,x+42,243,[[0,'#fff1d0'],[.4,col],[1,'#a58b64']]));}
+ rounded(210,320,380,170,35,'#8e755a55');rounded(220,330,360,150,30,'#e8dbc3');
+ for(let y=342;y<470;y+=3)line(240,y,560,y,y%2?'#b8a38444':'#fff7e244',.6);
+ ellipse(407,358,78,30,'#72563b55');ellipse(400,350,75,30,'#785136');ellipse(400,335,75,28,g(325,315,475,355,[[0,'#d3a777'],[.5,'#b98758'],[1,'#825333']]));
+ for(let k=0;k<5;k++){ctx.beginPath();ctx.ellipse(400,335,64-k*7,20-k*2,0,.2,2.8);ctx.strokeStyle='#70462438';ctx.lineWidth=.7;ctx.stroke();}
+ rect(380,320,40,22,'#f2e8ce');line(400,320,400,342,'#9a876c',2);
+ rounded(590,15,190,75,10,g(590,15,780,90,[[0,'#87ab98'],[1,'#456f60']]));text("GÜVENLİ ALAN",685,39,13,"#ffffff");text("Korunaklı bitki bölmesi",685,60,10,"#ffffff");
+ ellipse(510,435,28,8,'#72563b45');ctx.beginPath();ctx.moveTo(527,421);ctx.quadraticCurveTo(550,416,543,398);ctx.strokeStyle='#bd8048';ctx.lineWidth=8;ctx.lineCap='round';ctx.stroke();ctx.lineCap='butt';
+ ellipse(510,420,24,15,g(490,405,530,435,[[0,'#f1c58a'],[1,'#b77942']]));ellipse(490,405,15,15,g(475,390,505,420,[[0,'#f5d19d'],[1,'#c68d52']]));
+ ctx.fillStyle='#d6a06a';ctx.beginPath();ctx.moveTo(477,397);ctx.lineTo(477,380);ctx.lineTo(490,392);ctx.lineTo(503,380);ctx.lineTo(504,399);ctx.fill();
+ for(let k=0;k<3;k++){line(504+k*5,410,507+k*5,417,'#a86b3b',2);}
+ ellipse(485,405,2,3,'#35452d');ellipse(495,405,2,3,'#35452d');ellipse(490,411,2,1.5,'#965b52');
+ for(let k=0;k<3;k++){line(485,411+k,473,408+k*3,'#f9e8cc',.7);line(495,411+k,507,408+k*3,'#f9e8cc',.7);}
 }
 
 function drawPlant(p,i){
@@ -369,16 +344,18 @@ function drawPlant(p,i){
 
 function drawPlayer(){
  let x=player.x,y=player.y;
- ellipse(x,y+15,18,7,"#9b896f");
- rounded(x-12,y-10,24,30,8,"#356e50");
- rounded(x-11,y+14,9,14,4,"#39483e");
- rounded(x+2,y+14,9,14,4,"#39483e");
- ellipse(x,y-23,15,16,"#efc49c");
- ellipse(x,y-31,15,9,"#634733");
- ellipse(x-5,y-23,2,2,"#40352b");
- ellipse(x+5,y-23,2,2,"#40352b");
- rounded(x-14,y-7,6,19,3,"#efc49c");
- rounded(x+8,y-7,6,19,3,"#efc49c");
+ const g=(a,b,c,d,stops)=>{let v=ctx.createLinearGradient(a,b,c,d);stops.forEach(([p,s])=>v.addColorStop(p,s));return v;};
+ ellipse(x+3,y+26,20,7,'#59432b55');
+ let walk=Object.values(keys).some(Boolean)?Math.sin(Date.now()/90)*3:0;
+ for(let [dx,dy] of [[-10,walk],[2,-walk]]){rounded(x+dx,y+12+dy,9,14,3,g(x+dx,y,x+dx+9,y,[[0,'#4c5954'],[1,'#263b35']]));rounded(x+dx-1,y+24+dy,11,5,2,'#513d2d');}
+ rounded(x-12,y-10,24,30,7,g(x-12,y,x+12,y,[[0,'#234c39'],[.45,'#619371'],[1,'#315e46']]));
+ for(let dx of [-15,9]){rounded(x+dx,y-7,6,12,3,'#4f805e');rounded(x+dx,y+3,6,10,3,'#e3b28b');}
+ line(x,y-7,x,y+17,'#c3d0a6',1);rounded(x+3,y+1,6,6,1,'#416e50');
+ ellipse(x,y-23,14,15,g(x-12,y-34,x+12,y-12,[[0,'#ffe0b8'],[1,'#c88e64']]));
+ ellipse(x-13,y-22,3,5,'#dba77e');ellipse(x+13,y-22,3,5,'#dba77e');
+ ellipse(x,y-32,15,9,g(x-14,y-40,x+14,y-24,[[0,'#8c6749'],[1,'#3c2a20']]));
+ for(let k=0;k<5;k++)line(x-10+k*4,y-36,x-7+k*4,y-29,'#b08a5b55',1);
+ ellipse(x-5,y-23,1.7,2,'#40352b');ellipse(x+5,y-23,1.7,2,'#40352b');line(x-2,y-16,x+2,y-16,'#a46e53',1);
 }
 
 function move(dx,dy){
