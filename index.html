@@ -130,7 +130,7 @@ small{color:#b5cbb6}
  <button class="gold" onclick="start()">▶ Maceraya Başla</button>
  <button onclick="show('help')">🎮 Nasıl Oynanır?</button>
  <button onclick="openGuide()">📖 Bitki Ansiklopedisi</button>
- <small>Eğitici macera oyunu • Sürüm 3.0</small>
+ <small>Eğitici macera oyunu • Sürüm 4.0</small>
 </section>
 
 <section id="help" class="menu hidden">
@@ -155,7 +155,7 @@ small{color:#b5cbb6}
   <h2>🌿 BitkiGuard</h2>
   <button onclick="show('menu')">Ana Menü</button>
  </div>
- <small>BÖLÜM 01 — EVDEKİ GİZLİ TEHLİKE</small>
+ <small id="chapter">BÖLÜM 01 — EVDEKİ GİZLİ TEHLİKE</small>
  <div class="stats">
   <div class="stat">Deneyim<strong id="xp">0 XP</strong></div>
   <div class="stat">Görevler<strong id="progress">0/5</strong></div>
@@ -181,12 +181,15 @@ small{color:#b5cbb6}
  </div>
 </section>
 
+<section id="between1" class="menu hidden"><h2>Seviye 1 tamamlandı!</h2><p>Şimdi yeni bitkilerle kediyi koruma zamanı.</p><button class="gold" onclick="newStage(2)">Seviye 2'ye geç</button></section>
+<section id="between2" class="menu hidden"><h2>Seviye 2 tamamlandı!</h2><p>Şimdi öğrendiğin 10 bitkiyle sınava hazırsın.</p><button class="gold" onclick="startQuiz()">Seviye 3'e geç</button></section>
+<section id="quiz" class="menu hidden"><h2>Seviye 3 — Bitki Bilgi Sınavı</h2><p id="quizProgress"></p><canvas id="quizCanvas" width="320" height="260" style="max-width:320px;margin:auto;background:#e8dcc6"></canvas><h2 id="quizName"></h2><p>Bu bitki kediler için zehirli mi?</p><button class="danger quizAnswer" onclick="quizAnswer(true)">Zehirli</button><button class="quizAnswer" onclick="quizAnswer(false)">Zehirli değil</button><p id="quizFeedback" aria-live="polite"></p><button id="quizNext" class="gold hidden" onclick="quizNext()">Devam et</button></section>
 <section id="win" class="menu hidden">
  <div class="logo">🏆</div>
- <h1>Görev Tamamlandı!</h1>
+ <h1>Ne öğrendik?</h1>
  <h2>Yeşil Dedektif Rozeti</h2>
  <p>Bütün bitkileri inceledin ve bakım görevlerini tamamladın.</p>
- <h2 id="finalScore"></h2>
+ <h2 id="finalScore"></h2><div id="summary" style="text-align:left"></div>
  <button class="gold" onclick="start()">Tekrar Oyna</button>
  <button onclick="show('menu')">Ana Menü</button>
 </section>
@@ -210,6 +213,84 @@ const data=[
  info:"Boston eğrelti otu kedi ve köpekler için genel olarak toksik kabul edilmez."}
 ];
 
+
+const data2=[
+{name:"Barış Çiçeği",latin:"Spathiphyllum",toxic:true,info:"Çiğnendiğinde ağızda ağrı ve tahriş yapabilir.",type:5},
+{name:"Orkide",latin:"Phalaenopsis",toxic:false,info:"Kedi ve köpekler için genel olarak toksik değildir.",type:6},
+{name:"Aloe Vera",latin:"Aloe vera",toxic:true,info:"Yutulması kusma ve ishale neden olabilir.",type:7},
+{name:"Afrika Menekşesi",latin:"Streptocarpus ionanthus",toxic:false,info:"Genel olarak kedi ve köpekler için toksik değildir.",type:8},
+{name:"Salon Sarmaşığı",latin:"Epipremnum aureum",toxic:true,info:"Çiğnendiğinde ağızda tahriş yapabilir.",type:9}
+].map((p,i)=>({...p,x:data[i].x,y:data[i].y,moist:40,target:40}));
+const allPlants=[...data,...data2];
+let stage=1,cat={x:510,y:435},targetIndex=-1,quiz=[],qi=0,quizScore=0,answers=[],locked=false;
+function newStage(n){
+ stage=n;selected=-1;particles=[];player={x:400,y:390};cat={x:510,y:435};targetIndex=-1;
+ plants=(n===1?data:data2).map(p=>({...p,known:false,safe:false,care:false}));
+ document.getElementById('chapter').textContent=n===1?'BÖLÜM 01 — EVDEKİ GİZLİ TEHLİKE':'BÖLÜM 02 — KEDİYİ KORU';
+ show('game');update();
+}
+function nextCat(){
+ targetIndex=plants.findIndex(p=>!p.care);
+}
+function catStep(){
+ if(targetIndex<0||plants[targetIndex]?.care)nextCat();
+ const p=plants[targetIndex];if(!p)return;
+ const dx=p.x-cat.x,dy=p.y+40-cat.y,d=Math.hypot(dx,dy);
+ if(d>8){cat.x+=dx/d*Math.min(1.3,d);cat.y+=dy/d*Math.min(1.3,d);}
+}
+function catDecision(stop){
+ const p=plants[targetIndex];if(stage!==2||!playing||!p||p.care)return;
+ if(stop!==p.toxic){update('Tekrar düşün: '+p.info);return;}
+ p.known=true;p.care=true;
+ if(stop){p.safe=true;const n=plants.filter(q=>q.safe).length;p.x=610+(n-1)*65;p.y=125;}
+ score+=20;cat={x:510,y:435};nextCat();update(stop?'Hayır, dokunma! Bitki güvenli alana taşındı. +20 XP':'Doğru! Toksik değil, yine de kedinin bitkiyi yemesine izin verme. +20 XP');
+}
+function stageTwoPanel(message){
+ const done=plants.filter(p=>p.care).length;
+ document.getElementById('progress').textContent=done+'/5';
+ document.getElementById('level').textContent='2';
+ document.getElementById('xp').textContent=score+' XP';
+ document.getElementById('message').textContent=message;
+ if(done===5){show('between2');return;}
+ if(targetIndex<0)nextCat();
+ const p=plants[targetIndex];
+ document.getElementById('details').innerHTML='<h2>'+p.name+'</h2><small>'+p.latin+'</small><p>Kedi bu bitkiye yaklaşıyor! Zehir riskini değerlendir.</p><button class="danger" onclick="catDecision(true)">Hayır, dokunma! Güvenli alana taşı</button><button onclick="catDecision(false)">Zehirli değil</button><p>Gerçekte kedilerin hiçbir salon bitkisini yemesine izin verme.</p>';
+}
+function drawNewPlant(p,context=ctx){
+ const g=context;g.save();g.translate(p.x,p.y);
+ const leaf=(x,y,a,h,w,col)=>{g.save();g.translate(x,y);g.rotate(a);g.beginPath();g.moveTo(0,0);g.bezierCurveTo(-w,-h*.3,-w,-h*.7,0,-h);g.bezierCurveTo(w,-h*.7,w,-h*.3,0,0);let gr=g.createLinearGradient(-w,0,w,-h);gr.addColorStop(0,'#234b32');gr.addColorStop(.55,col);gr.addColorStop(1,'#a1c479');g.fillStyle=gr;g.fill();g.strokeStyle='#b3c995';g.lineWidth=.8;g.beginPath();g.moveTo(0,0);g.lineTo(0,-h+3);g.stroke();g.restore();};
+ const oval=(x,y,rx,ry,col)=>{g.beginPath();g.ellipse(x,y,rx,ry,0,0,Math.PI*2);g.fillStyle=col;g.fill();};
+ const stem=(x,y)=>{g.strokeStyle='#49763e';g.lineWidth=3;g.beginPath();g.moveTo(0,-5);g.quadraticCurveTo(x*.3,y*.7,x,y);g.stroke();};
+ oval(0,28,35,8,'#0003');let pot=g.createLinearGradient(-28,0,28,0);pot.addColorStop(0,'#8c7259');pot.addColorStop(.4,'#e0c9a5');pot.addColorStop(1,'#9a795c');g.fillStyle=pot;g.beginPath();g.moveTo(-28,-5);g.lineTo(-21,30);g.quadraticCurveTo(0,38,21,30);g.lineTo(28,-5);g.fill();oval(0,-5,28,8,'#514333');
+ if(p.type===5){for(let i=0;i<8;i++){let a=(i-3.5)*.25;leaf(0,-5,a,85+(i%3)*14,22,'#467e42');}for(let i of [-1,1]){stem(i*22,-128);g.save();g.translate(i*22,-128);g.rotate(i*.3);oval(0,-9,13,25,'#fff9e8');oval(2,-8,3,13,'#d9b95b');g.restore();}}
+ if(p.type===6){for(let i=0;i<6;i++)leaf(0,-5,(i-2.5)*.48,65,22,'#538345');for(let s of [-1,1]){stem(s*35,-130);for(let j=0;j<3;j++){let x=s*(15+j*12),y=-105-j*13;for(let k=0;k<5;k++){let a=k*Math.PI*2/5;oval(x+Math.cos(a)*9,y+Math.sin(a)*9,10,8,'#e5a4d7');}oval(x,y,5,5,'#8d356e');}}}
+ if(p.type===7){for(let i=0;i<11;i++)leaf(0,-5,(i-5)*.18,75+(i%4)*15,10,'#78a78a');}
+ if(p.type===8){for(let i=0;i<10;i++)leaf(0,-5,(i-4.5)*.27,45+(i%3)*10,22,'#4d7549');for(let j=0;j<6;j++){let x=(j-2.5)*13,y=-65-(j%3)*9;stem(x,y);for(let k=0;k<5;k++){let a=k*Math.PI*2/5;oval(x+Math.cos(a)*7,y+Math.sin(a)*7,7,6,'#7855b9');}oval(x,y,3,3,'#f0c65b');}}
+ if(p.type===9){for(let i=0;i<10;i++){let x=(i-4.5)*10,y=-35-(i%4)*19;stem(x,y);leaf(x,y,(i-4.5)*.2,48,21,i%2?'#a0b84e':'#438044');}}
+ g.restore();
+}
+function startQuiz(){
+ stage=3;quiz=[...allPlants];for(let i=quiz.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[quiz[i],quiz[j]]=[quiz[j],quiz[i]];}
+ qi=0;quizScore=0;answers=[];locked=false;show('quiz');renderQuiz();
+}
+function renderQuiz(){
+ const p=quiz[qi];locked=false;
+ document.getElementById('quizProgress').textContent='Soru '+(qi+1)+' / '+quiz.length+' • Puan: '+quizScore;
+ document.getElementById('quizName').textContent=p.name;
+ const q=document.getElementById('quizCanvas').getContext('2d');q.clearRect(0,0,320,260);
+ if(p.type<5&&realisticPlants.naturalWidth){const b=[[0,.207],[.207,.414],[.414,.574],[.574,.782],[.782,1]][p.type],sw=(b[1]-b[0])*realisticPlants.naturalWidth,sh=realisticPlants.naturalHeight*.92,h=240,w=h*sw/sh;q.drawImage(realisticPlants,b[0]*realisticPlants.naturalWidth,realisticPlants.naturalHeight*.04,sw,sh,160-w/2,10,w,h);}
+ else if(p.type>=5){q.save();q.scale(1.35,1.35);drawNewPlant({...p,x:160/1.35,y:160},q);q.restore();}
+ else{q.fillStyle='#234538';q.font='20px Arial';q.fillText(p.name,15,130);}
+ document.getElementById('quizFeedback').textContent='';document.getElementById('quizNext').classList.add('hidden');document.querySelectorAll('.quizAnswer').forEach(b=>b.disabled=false);
+}
+function quizAnswer(v){
+ if(locked||stage!==3)return;locked=true;const p=quiz[qi],ok=v===p.toxic;quizScore+=ok?10:-5;answers.push({p,ok});
+ document.getElementById('quizProgress').textContent='Soru '+(qi+1)+' / '+quiz.length+' • Puan: '+quizScore;
+ document.getElementById('quizFeedback').textContent=(ok?'Doğru! +10 puan. ':'Yanlış! -5 puan. ')+p.info;
+ document.querySelectorAll('.quizAnswer').forEach(b=>b.disabled=true);document.getElementById('quizNext').classList.remove('hidden');
+}
+function quizNext(){if(!locked)return;if(++qi<quiz.length){renderQuiz();return;}const correct=answers.filter(a=>a.ok).length;document.getElementById('finalScore').textContent='Sınav puanı: '+quizScore+' / 100';document.getElementById('summary').innerHTML='<p>'+correct+' doğru • '+(10-correct)+' yanlış • Macera: '+score+' XP</p>'+answers.map(({p,ok})=>'<article><strong>'+(ok?'✓':'✗')+' '+p.name+'</strong><p>'+(p.toxic?'Zehirli':'Genel olarak toksik değil')+' — '+p.info+'</p></article>').join('')+'<p>Gerçek zehirlenme şüphesinde hemen veterinerle iletişime geç. Bitkileri kedinin erişemeyeceği yerde tut.</p>';show('win');}
+
 let plants=[],score=0,selected=-1;
 let player={x:400,y:390};
 let particles=[];
@@ -225,18 +306,10 @@ function show(id){
  Object.keys(keys).forEach(k=>delete keys[k]);
 }
 
-function start(){
- plants=data.map(p=>({...p,known:false,safe:false,care:false}));
- score=0;
- selected=-1;
- particles=[];
- player={x:400,y:390};
- show("game");
- update();
-}
+function start(){score=0;newStage(1);}
 
 function openGuide(){
- document.getElementById("guideList").innerHTML=data.map(p=>
+ document.getElementById("guideList").innerHTML=allPlants.map(p=>
  `<article><h3>${p.name}</h3><i>${p.latin}</i>
  <p>${p.toxic?"⚠ Evcil hayvanlar için toksik":"✓ Kedi ve köpekler için genel olarak toksik değil"}</p>
  <p>${p.info}</p></article>`).join("");
@@ -294,17 +367,20 @@ function drawRoom(){
  for(let k=0;k<5;k++){ctx.beginPath();ctx.ellipse(400,335,64-k*7,20-k*2,0,.2,2.8);ctx.strokeStyle='#70462438';ctx.lineWidth=.7;ctx.stroke();}
  rect(380,320,40,22,'#f2e8ce');line(400,320,400,342,'#9a876c',2);
  rounded(590,15,190,75,10,g(590,15,780,90,[[0,'#87ab98'],[1,'#456f60']]));text("GÜVENLİ ALAN",685,39,13,"#ffffff");text("Korunaklı bitki bölmesi",685,60,10,"#ffffff");
+ ctx.save();if(stage===2)ctx.translate(cat.x-510,cat.y-435);
  ellipse(510,435,28,8,'#72563b45');ctx.beginPath();ctx.moveTo(527,421);ctx.quadraticCurveTo(550,416,543,398);ctx.strokeStyle='#bd8048';ctx.lineWidth=8;ctx.lineCap='round';ctx.stroke();ctx.lineCap='butt';
  ellipse(510,420,24,15,g(490,405,530,435,[[0,'#f1c58a'],[1,'#b77942']]));ellipse(490,405,15,15,g(475,390,505,420,[[0,'#f5d19d'],[1,'#c68d52']]));
  ctx.fillStyle='#d6a06a';ctx.beginPath();ctx.moveTo(477,397);ctx.lineTo(477,380);ctx.lineTo(490,392);ctx.lineTo(503,380);ctx.lineTo(504,399);ctx.fill();
  for(let k=0;k<3;k++){line(504+k*5,410,507+k*5,417,'#a86b3b',2);}
  ellipse(485,405,2,3,'#35452d');ellipse(495,405,2,3,'#35452d');ellipse(490,411,2,1.5,'#965b52');
  for(let k=0;k<3;k++){line(485,411+k,473,408+k*3,'#f9e8cc',.7);line(495,411+k,507,408+k*3,'#f9e8cc',.7);}
+ ctx.restore();
 }
 
 const realisticPlants=new Image();
 realisticPlants.src='./plants.png';
 function drawPlant(p,i){
+ if(p.type>=5){drawNewPlant(p);text(p.name,p.x,p.y+55,12,"#3b4334");if(p.care)text("✓",p.x,p.y-100,18,"#397846");return;}
  ctx.save();ctx.translate(p.x,p.y);
  if(realisticPlants.complete && realisticPlants.naturalWidth>0){
  const bounds=[[0,.207],[.207,.414],[.414,.574],[.574,.782],[.782,1]];
@@ -388,10 +464,11 @@ function inspect(){
 }
 
 function update(message=""){
+ if(stage===2){stageTwoPanel(message);return;}
  let done=plants.filter(p=>p.known&&p.care&&(!p.toxic||p.safe)).length;
  document.getElementById("xp").textContent=score+" XP";
  document.getElementById("progress").textContent=done+"/5";
- document.getElementById("level").textContent=1+Math.floor(score/75);
+ document.getElementById("level").textContent=stage;
  document.getElementById("message").textContent=message;
  let box=document.getElementById("details");
  let p=plants[selected];
@@ -423,7 +500,7 @@ function update(message=""){
  }
  if(done===5){
   document.getElementById("finalScore").textContent=score+" XP kazandın!";
-  show("win");
+  show("between1");
  }
 }
 
@@ -488,6 +565,7 @@ canvas.addEventListener("click",e=>{
  let y=(e.clientY-r.top)*540/r.height;
  let i=plants.findIndex(p=>Math.abs(x-p.x)<45&&y>p.y-100&&y<p.y+65);
  if(i>=0){
+  if(stage===2){update();return;}
   selected=i;
   player.x=plants[i].x<400?plants[i].x+55:plants[i].x-55;
   player.y=Math.max(130,plants[i].y+35);
@@ -513,6 +591,7 @@ function loop(){
   if(keys.arrowright||keys.d)move(3,0);
   if(keys.arrowup||keys.w)move(0,-3);
   if(keys.arrowdown||keys.s)move(0,3);
+  if(stage===2)catStep();
   drawRoom();
   plants.forEach(drawPlant);
   drawPlayer();
@@ -563,7 +642,7 @@ if(/(yedi|isirdi|cignedi|yuttu|kusuyor|zehirlendi|nefes)/.test(n))return 'Gerçe
 if(/oyun|ipucu|gorev|xp/.test(n)){const p=plants[selected];return p?'Seçili bitki: '+p.name+'. '+(!p.known?'Önce toksisite sorusunu yanıtla.':p.toxic&&!p.safe?'Güvenli alana taşı.':p.care?'Bakım tamamlandı.':'Oyun nemi %'+p.moist+', hedef %'+p.target+'. Buna göre sulama kararı ver.'):'Bitkiye yaklaş, E tuşuna bas veya bitkiye tıkla. Toksisiteyi belirle, gerekiyorsa güvenli alana taşı ve nem görevini tamamla.';}
 if(/hangi bitki|bitki listesi|bitkiler neler/.test(n))return data.map(p=>p.name).join(', ')+'. Bunlardan birini sorabilirsin.';
 let i=care.findIndex(c=>c[0].split('|').some(a=>n.includes(a)));
-if(i<0 && /^(peki |bu bitki |o bitki |nasil |ne kadar |sulama|isik|toprak|zehirli mi|bilimsel adi)/.test(n))i=last>=0?last:selected;
+if(i<0 && /^(peki |bu bitki |o bitki |nasil |ne kadar |sulama|isik|toprak|zehirli mi|bilimsel adi)/.test(n))i=last>=0?last:(plants[selected]?.type<5?plants[selected].type:-1);
 if(i<0)return 'Bu soruya yerleşik bilgi tabanımla güvenilir yanıt veremiyorum. Difenbahya, Kurdele Çiçeği, Paşa Kılıcı, Deve Tabanı veya Aşk Merdiveni hakkında soru sorabilirsin.';
 last=i;const p=data[i];const risk=p.toxic?'Kedi ve köpekler için toksiktir. '+p.info+' Erişimlerini engelle.':'Kedi ve köpekler için genel olarak toksik kabul edilmez; yine de yemelerine izin verme.';
 return p.name+' ('+p.latin+')\n'+risk+'\nBakım: '+care[i][1]+' '+care[i][2]+' Sulama sıklığı ortam koşullarına göre değişir.';
