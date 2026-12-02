@@ -130,7 +130,7 @@ small{color:#b5cbb6}
  <button class="gold" onclick="start()">▶ Maceraya Başla</button>
  <button onclick="show('help')">🎮 Nasıl Oynanır?</button>
  <button onclick="openGuide()">📖 Bitki Ansiklopedisi</button>
- <small>Eğitici macera oyunu • Sürüm 4.1</small>
+ <small>Eğitici macera oyunu • Sürüm 4.2</small>
 </section>
 
 <section id="help" class="menu hidden">
@@ -199,7 +199,7 @@ const data=[
  {name:"Difenbahya",latin:"Dieffenbachia",x:95,y:170,
  toxic:true,moist:20,target:45,type:0,
  info:"Çiğnendiğinde ağızda tahriş ve şişmeye neden olabilir."},
- {name:"Kurdele Çiçeği",latin:"Chlorophytum comosum",x:700,y:170,
+ {name:"Kurdele Çiçeği",latin:"Chlorophytum comosum",x:245,y:190,
  toxic:false,moist:25,target:45,type:1,
  info:"Kedi ve köpekler için genel olarak toksik kabul edilmez."},
  {name:"Paşa Kılıcı",latin:"Dracaena trifasciata",x:95,y:420,
@@ -242,7 +242,7 @@ function catDecision(stop){
  const p=plants[targetIndex];if(stage!==2||!playing||!p||p.care)return;
  if(stop!==p.toxic){update('Tekrar düşün: '+p.info);return;}
  p.known=true;p.care=true;
- if(stop){p.safe=true;const n=plants.filter(q=>q.safe).length;p.x=610+(n-1)*65;p.y=125;}
+ if(stop){p.safe=true;const n=plants.filter(q=>q.safe).length;p.x=575+(n-1)*86;p.y=155;}
  score+=20;cat={x:510,y:435};nextCat();update(stop?'Hayır, dokunma! Bitki güvenli alana taşındı. +20 XP':'Doğru! Toksik değil, yine de kedinin bitkiyi yemesine izin verme. +20 XP');
 }
 function stageTwoPanel(message){
@@ -367,7 +367,7 @@ function drawRoom(){
  ellipse(407,358,78,30,'#72563b55');ellipse(400,350,75,30,'#785136');ellipse(400,335,75,28,g(325,315,475,355,[[0,'#d3a777'],[.5,'#b98758'],[1,'#825333']]));
  for(let k=0;k<5;k++){ctx.beginPath();ctx.ellipse(400,335,64-k*7,20-k*2,0,.2,2.8);ctx.strokeStyle='#70462438';ctx.lineWidth=.7;ctx.stroke();}
  rect(380,320,40,22,'#f2e8ce');line(400,320,400,342,'#9a876c',2);
- rounded(590,15,190,75,10,g(590,15,780,90,[[0,'#87ab98'],[1,'#456f60']]));text("GÜVENLİ ALAN",685,39,13,"#ffffff");text("Korunaklı bitki bölmesi",685,60,10,"#ffffff");
+ rounded(532,8,260,190,10,"#e9d5bd");rounded(532,8,260,30,8,"#a52e35");text("GÜVENLİ ALAN",662,28,15,"#ffffff");for(let j=0;j<3;j++){rounded(537+j*86,42,78,148,7,"#f5e8d5");}line(536,193,788,193,"#a52e35",3);
  ctx.save();if(stage===2)ctx.translate(cat.x-510,cat.y-435);
  ellipse(510,435,28,8,'#72563b45');ctx.beginPath();ctx.moveTo(527,421);ctx.quadraticCurveTo(550,416,543,398);ctx.strokeStyle='#bd8048';ctx.lineWidth=8;ctx.lineCap='round';ctx.stroke();ctx.lineCap='butt';
  ellipse(510,420,24,15,g(490,405,530,435,[[0,'#f1c58a'],[1,'#b77942']]));ellipse(490,405,15,15,g(475,390,505,420,[[0,'#f5d19d'],[1,'#c68d52']]));
@@ -381,6 +381,7 @@ function drawRoom(){
 const realisticPlants=new Image();
 realisticPlants.src='./plants.png';
 function drawPlant(p,i){
+ if(p.safe){ctx.save();ctx.translate(p.x,p.y);ctx.scale(.49,.49);ctx.translate(-p.x,-p.y);drawPlant({...p,safe:false},i);ctx.restore();return;}
  if(p.type>=5){drawNewPlant(p);text(p.name,p.x,p.y+55,12,"#3b4334");if(p.care)text("✓",p.x,p.y-100,18,"#397846");return;}
  ctx.save();ctx.translate(p.x,p.y);
  if(realisticPlants.complete && realisticPlants.naturalWidth>0){
@@ -522,8 +523,8 @@ function protect(){
  if(!p||!p.known||!p.toxic||p.safe)return;
  p.safe=true;
  let count=plants.filter(q=>q.safe).length;
- p.x=610+(count-1)*65;
- p.y=125;
+ p.x=575+(count-1)*86;
+ p.y=155;
  score+=15;
  update("Güvenlik görevi tamamlandı! +15 XP");
 }
