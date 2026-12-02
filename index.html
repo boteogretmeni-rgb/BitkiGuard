@@ -130,7 +130,7 @@ small{color:#b5cbb6}
  <button class="gold" onclick="start()">▶ Maceraya Başla</button>
  <button onclick="show('help')">🎮 Nasıl Oynanır?</button>
  <button onclick="openGuide()">📖 Bitki Ansiklopedisi</button>
- <small>Eğitici macera oyunu • Sürüm 2.0</small>
+ <small>Eğitici macera oyunu • Sürüm 2.1</small>
 </section>
 
 <section id="help" class="menu hidden">
@@ -550,6 +550,57 @@ function loop(){
  requestAnimationFrame(loop);
 }
 loop();
+</script>
+<style>
+#bai-toggle{position:fixed;bottom:16px;right:16px;z-index:100;box-shadow:0 4px 20px #0006}
+#bai{position:fixed;bottom:78px;right:16px;width:min(390px,calc(100vw - 32px));max-height:calc(100dvh - 100px);overflow:auto;background:#17382d;border:1px solid #91aa82;border-radius:18px;padding:16px;z-index:101;box-shadow:0 10px 40px #0008}
+#bai header{display:flex;align-items:center;justify-content:space-between}
+#bai-log{height:230px;max-height:30vh;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:8px 0}
+#bai-log p{margin:0;padding:10px;border-radius:12px;background:#315545;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
+#bai-log .bai-user{background:#496c50;align-self:flex-end}
+#bai form{display:flex;gap:4px}#bai input{min-width:0;flex:1;padding:10px;border-radius:8px;border:1px solid #91aa82;font-size:16px}
+#bai button{padding:8px;font-size:13px}#bai a{color:#d9e7b7}
+</style>
+<button id="bai-toggle" class="gold" aria-controls="bai" aria-expanded="false">🌿 BitkiAI</button>
+<aside id="bai" class="hidden" aria-label="BitkiAI bitki asistanı">
+<header><div><strong>🌿 BitkiAI</strong><br><small>Bilgi tabanlı bitki asistanı</small></div><button id="bai-close" aria-label="Kapat">✕</button></header>
+<div id="bai-log" role="log" aria-live="polite"></div>
+<div id="bai-chips"><button>Deve tabanı zehirli mi?</button><button>Paşa kılıcı nasıl sulanır?</button><button>Oyun ipucu</button></div>
+<form id="bai-form"><input id="bai-input" aria-label="Bitki sorun" placeholder="Bitki hakkında soru sor..." maxlength="400" required><button type="submit" class="gold">Gönder</button></form>
+<small>Yerleşik bilgi tabanı • Veteriner tavsiyesi değildir. <a href="https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants" target="_blank" rel="noopener noreferrer">Bitki güvenliği kaynağı</a></small>
+</aside>
+<script>
+(()=>{
+const panel=document.getElementById('bai'),toggle=document.getElementById('bai-toggle'),input=document.getElementById('bai-input'),log=document.getElementById('bai-log');
+const norm=s=>s.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i');
+const care=[
+['difenbahya|dieffenbachia','Parlak dolaylı ışık; toprağın üst kısmı kuruduğunda sula.','İyi drene olan toprak.'],
+['kurdele|chlorophytum','Dolaylı ışık; üst toprak kuruduğunda sula.','Drenajlı saksı kullan.'],
+['pasa kilici|dracaena trifasciata|sansevieria','Toprağın iyice kurumasını bekle; fazla sulamadan kaçın.','Geçirgen toprak ve dolaylı ışık.'],
+['deve tabani|monstera','Parlak dolaylı ışık; üst toprak kuruduğunda sula.','Havadar, iyi drene olan karışım.'],
+['ask merdiveni|nephrolepis|boston','Dolaylı ışık, nemli hava; toprağı hafif nemli tut, su içinde bırakma.','Organik madde içeren drenajlı toprak.']
+];
+let last=-1;
+function add(t,user=false){const p=document.createElement('p');p.textContent=t;if(user)p.className='bai-user';log.append(p);log.scrollTop=log.scrollHeight;}
+function answer(q){const n=norm(q);
+if(/(yedi|isirdi|cignedi|yuttu|kusuyor|zehirlendi|nefes)/.test(n))return 'Gerçek bir zehirlenme şüphesi varsa bitkiyi uzaklaştır ve hemen veterinerle iletişime geç. Kendi başına kusturma. Bitkinin fotoğrafını veya adını veterinere göster.';
+if(/oyun|ipucu|gorev|xp/.test(n)){const p=plants[selected];return p?'Seçili bitki: '+p.name+'. '+(!p.known?'Önce toksisite sorusunu yanıtla.':p.toxic&&!p.safe?'Güvenli alana taşı.':p.care?'Bakım tamamlandı.':'Oyun nemi %'+p.moist+', hedef %'+p.target+'. Buna göre sulama kararı ver.'):'Bitkiye yaklaş, E tuşuna bas veya bitkiye tıkla. Toksisiteyi belirle, gerekiyorsa güvenli alana taşı ve nem görevini tamamla.';}
+if(/hangi bitki|bitki listesi|bitkiler neler/.test(n))return data.map(p=>p.name).join(', ')+'. Bunlardan birini sorabilirsin.';
+let i=care.findIndex(c=>c[0].split('|').some(a=>n.includes(a)));
+if(i<0 && /^(peki |bu bitki |o bitki |nasil |ne kadar |sulama|isik|toprak|zehirli mi|bilimsel adi)/.test(n))i=last>=0?last:selected;
+if(i<0)return 'Bu soruya yerleşik bilgi tabanımla güvenilir yanıt veremiyorum. Difenbahya, Kurdele Çiçeği, Paşa Kılıcı, Deve Tabanı veya Aşk Merdiveni hakkında soru sorabilirsin.';
+last=i;const p=data[i];const risk=p.toxic?'Kedi ve köpekler için toksiktir. '+p.info+' Erişimlerini engelle.':'Kedi ve köpekler için genel olarak toksik kabul edilmez; yine de yemelerine izin verme.';
+return p.name+' ('+p.latin+')\n'+risk+'\nBakım: '+care[i][1]+' '+care[i][2]+' Sulama sıklığı ortam koşullarına göre değişir.';
+}
+function send(q){q=q.trim();if(!q)return;add(q,true);add(answer(q));input.value='';}
+function open(v){panel.classList.toggle('hidden',!v);toggle.setAttribute('aria-expanded',String(v));Object.keys(keys).forEach(k=>delete keys[k]);if(v)input.focus();else toggle.focus();}
+toggle.addEventListener('click',()=>open(panel.classList.contains('hidden')));
+document.getElementById('bai-close').addEventListener('click',()=>open(false));
+document.getElementById('bai-form').addEventListener('submit',e=>{e.preventDefault();send(input.value)});
+document.querySelectorAll('#bai-chips button').forEach(b=>b.addEventListener('click',()=>send(b.textContent)));
+panel.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();open(false)}e.stopPropagation()});
+add('Merhaba! Ben BitkiAI. Oyundaki beş bitkinin bakımı, evcil hayvan güvenliği ve görevler hakkında soru sorabilirsin.');
+})();
 </script>
 </body>
 </html>
