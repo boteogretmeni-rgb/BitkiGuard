@@ -199,7 +199,7 @@ const data=[
  {name:"Difenbahya",latin:"Dieffenbachia",x:95,y:170,
  toxic:true,moist:20,target:45,type:0,
  info:"Çiğnendiğinde ağızda tahriş ve şişmeye neden olabilir."},
- {name:"Kurdele Çiçeği",latin:"Chlorophytum comosum",x:245,y:190,
+ {name:"Kurdele Çiçeği",latin:"Chlorophytum comosum",x:245,y:170,
  toxic:false,moist:25,target:45,type:1,
  info:"Kedi ve köpekler için genel olarak toksik kabul edilmez."},
  {name:"Paşa Kılıcı",latin:"Dracaena trifasciata",x:95,y:420,
@@ -220,7 +220,7 @@ const data2=[
 {name:"Aloe Vera",latin:"Aloe vera",toxic:true,info:"Yutulması kusma ve ishale neden olabilir.",type:7},
 {name:"Afrika Menekşesi",latin:"Streptocarpus ionanthus",toxic:false,info:"İnsanlar için genel olarak toksik kabul edilmez; yenmemelidir.",type:8},
 {name:"Salon Sarmaşığı",latin:"Epipremnum aureum",toxic:true,info:"Çiğnendiğinde ağızda tahriş yapabilir.",type:9}
-].map((p,i)=>({...p,x:data[i].x,y:data[i].y,moist:40,target:40}));
+].map((p,i)=>({...p,x:data[i].x,y:i===1?190:data[i].y,moist:40,target:40}));
 const allPlants=[...data,...data2];
 let stage=1,cat={x:510,y:435},targetIndex=-1,quiz=[],qi=0,quizScore=0,answers=[],locked=false;
 function newStage(n){
