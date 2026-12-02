@@ -3,137 +3,553 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BitkiGuard - Yeşil Dedektif</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BitkiGuard | Yeşil Dedektif</title>
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#102c24;
+ color:#f4edda;
 }
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: radial-gradient(ellipse at top, #426b48, #102b23);
-  color: #fff;
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+button{
+ background:#35684d;
+ color:white;
+ border:1px solid #91aa82;
+ padding:13px 20px;
+ border-radius:10px;
+ cursor:pointer;
+ font-size:15px;
+ margin:5px;
+ transition:.2s;
 }
-.menu {
-  width: 90%;
-  max-width: 650px;
-  text-align: center;
-  padding: 45px 25px;
-  background: rgba(15, 40, 30, 0.85);
-  border: 1px solid #bca56b;
-  border-radius: 25px;
-  box-shadow: 0 20px 70px #0005;
+button:hover{
+ background:#528665;
+ transform:translateY(-2px);
 }
-.logo {
-  font-size: 85px;
+.gold{
+ background:#dfc38a;
+ color:#17382a;
+ font-weight:bold;
 }
-h1 {
-  font-size: clamp(36px, 8vw, 65px);
-  color: #e8ce91;
-  margin: 10px 0;
+.menu{
+ max-width:680px;
+ margin:7vh auto;
+ padding:45px 25px;
+ text-align:center;
+ border:1px solid #ac9768;
+ border-radius:25px;
+ background:linear-gradient(145deg,#294e38,#122e24);
+ box-shadow:0 20px 80px #0005;
 }
-h2 {
-  letter-spacing: 5px;
-  color: #b4d6a4;
+h1{color:#e8ce91;font-size:clamp(32px,7vw,65px);margin:10px}
+h2{color:#b9d4a5}
+p{line-height:1.6}
+.hidden{display:none!important}
+.logo{font-size:80px}
+.menu button{display:block;width:85%;margin:15px auto}
+#game{max-width:1200px;margin:auto;padding:16px}
+.header{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ flex-wrap:wrap;
+ gap:10px;
 }
-p {
-  line-height: 1.7;
-  color: #d0e0cc;
+.stats{
+ display:flex;
+ gap:12px;
+ flex-wrap:wrap;
+ margin:12px 0;
 }
-button {
-  display: block;
-  width: 85%;
-  max-width: 350px;
-  margin: 15px auto;
-  padding: 17px;
-  border: 1px solid #c6b17b;
-  border-radius: 12px;
-  background: #315e43;
-  color: white;
-  font-size: 18px;
-  cursor: pointer;
-  transition: 0.2s;
+.stat{
+ flex:1;
+ min-width:100px;
+ background:#24483a;
+ padding:15px;
+ border-radius:12px;
 }
-button:hover {
-  background: #56835d;
-  transform: scale(1.04);
+.stat strong{display:block;color:#e8ce91;font-size:24px}
+.layout{
+ display:grid;
+ grid-template-columns:2fr 1fr;
+ gap:15px;
 }
-.primary {
-  background: #dfc48a;
-  color: #18382a;
-  font-weight: bold;
+canvas{
+ width:100%;
+ background:#e8dcc6;
+ border-radius:15px;
+ display:block;
+ touch-action:none;
 }
-small {
-  color: #9eb6a1;
+.panel{
+ background:#234538;
+ border:1px solid #53775d;
+ border-radius:15px;
+ padding:20px;
+}
+.bar{
+ background:#132e25;
+ height:12px;
+ border-radius:10px;
+ overflow:hidden;
+}
+.fill{
+ height:100%;
+ background:#6ebbd8;
+ transition:width .4s;
+}
+.controls{text-align:center;margin:10px}
+.controls button{min-width:48px}
+#message{color:#e8ce91;min-height:40px}
+.danger{background:#914c3d}
+small{color:#b5cbb6}
+#guide article{
+ text-align:left;
+ background:#234538;
+ border-radius:12px;
+ padding:15px;
+ margin:12px 0;
+}
+@media(max-width:750px){
+ .layout{grid-template-columns:1fr}
+ .menu{margin:20px 12px}
 }
 </style>
 </head>
 <body>
 
-<div class="menu" id="menu">
-  <div class="logo">🌿</div>
-  <h1>BitkiGuard</h1>
-  <h2>YEŞİL DEDEKTİF</h2>
-  <p>Bitkileri keşfet, gizli tehlikeleri belirle,
-  evcil dostlarını koru ve doğaya hayat ver!</p>
+<section id="menu" class="menu">
+ <div class="logo">🌿</div>
+ <small>DOĞAYI KEŞFET • HAYATI KORU</small>
+ <h1>BitkiGuard</h1>
+ <h2>YEŞİL DEDEKTİF</h2>
+ <p>Bir ev, gizli tehlikeler ve seni bekleyen bitkiler.
+ Evcil dostlarını koru ve gerçek bir bitki dedektifi ol!</p>
+ <button class="gold" onclick="start()">▶ Maceraya Başla</button>
+ <button onclick="show('help')">🎮 Nasıl Oynanır?</button>
+ <button onclick="openGuide()">📖 Bitki Ansiklopedisi</button>
+ <small>Eğitici macera oyunu • Sürüm 2.0</small>
+</section>
 
-  <button class="primary" onclick="startGame()">
-    ▶ Oyuna Başla
-  </button>
+<section id="help" class="menu hidden">
+ <h2>Nasıl Oynanır?</h2>
+ <p>🎮 WASD veya ok tuşlarıyla hareket et.</p>
+ <p>🔍 Bitkilere yaklaş ve E tuşuna bas.</p>
+ <p>⚠ Bitkinin toksik olup olmadığını belirle.</p>
+ <p>🐈 Riskli bitkileri güvenli alana taşı.</p>
+ <p>💧 Toprak nemini kontrol ederek sula.</p>
+ <p>🏆 Bütün görevleri tamamla.</p>
+ <button onclick="show('menu')">Ana Menü</button>
+</section>
 
-  <button onclick="howToPlay()">
-    🎮 Nasıl Oynanır?
-  </button>
+<section id="guide" class="menu hidden">
+ <h2>Bitki Ansiklopedisi</h2>
+ <div id="guideList"></div>
+ <button onclick="show('menu')">Ana Menü</button>
+</section>
 
-  <button onclick="encyclopedia()">
-    📖 Bitki Ansiklopedisi
-  </button>
+<section id="game" class="hidden">
+ <div class="header">
+  <h2>🌿 BitkiGuard</h2>
+  <button onclick="show('menu')">Ana Menü</button>
+ </div>
+ <small>BÖLÜM 01 — EVDEKİ GİZLİ TEHLİKE</small>
+ <div class="stats">
+  <div class="stat">Deneyim<strong id="xp">0 XP</strong></div>
+  <div class="stat">Görevler<strong id="progress">0/5</strong></div>
+  <div class="stat">Seviye<strong id="level">1</strong></div>
+ </div>
+ <div class="layout">
+  <div>
+   <canvas id="room" width="800" height="540"></canvas>
+   <div class="controls">
+    <button onclick="move(-20,0)">←</button>
+    <button onclick="move(0,-20)">↑</button>
+    <button onclick="move(0,20)">↓</button>
+    <button onclick="move(20,0)">→</button>
+    <button class="gold" onclick="inspect()">İncele (E)</button>
+   </div>
+   <small>Ok tuşlarıyla hareket et veya bitkilere tıkla.</small>
+  </div>
+  <div class="panel">
+   <h3>🔍 Dedektif Görevleri</h3>
+   <div id="details"></div>
+   <p id="message"></p>
+  </div>
+ </div>
+</section>
 
-  <small>Eğitici Bitki Macerası • Sürüm 1.0</small>
-</div>
+<section id="win" class="menu hidden">
+ <div class="logo">🏆</div>
+ <h1>Görev Tamamlandı!</h1>
+ <h2>Yeşil Dedektif Rozeti</h2>
+ <p>Bütün bitkileri inceledin ve bakım görevlerini tamamladın.</p>
+ <h2 id="finalScore"></h2>
+ <button class="gold" onclick="start()">Tekrar Oyna</button>
+ <button onclick="show('menu')">Ana Menü</button>
+</section>
 
 <script>
-function startGame() {
-  document.getElementById("menu").innerHTML = `
-    <div class="logo">🏡</div>
-    <h1>Bölüm 1</h1>
-    <h2>EVDEKİ GİZLİ TEHLİKE</h2>
-    <p>İlk görevin seni bekliyor!</p>
-    <p>Salon bitkilerini incele, zehirli olanları
-    belirle ve doğru şekilde sula.</p>
-    <button onclick="location.reload()">Ana Menü</button>
-  `;
+const data=[
+ {name:"Difenbahya",latin:"Dieffenbachia",x:95,y:170,
+ toxic:true,moist:20,target:45,type:0,
+ info:"Çiğnendiğinde ağızda tahriş ve şişmeye neden olabilir."},
+ {name:"Kurdele Çiçeği",latin:"Chlorophytum comosum",x:700,y:170,
+ toxic:false,moist:25,target:45,type:1,
+ info:"Kedi ve köpekler için genel olarak toksik kabul edilmez."},
+ {name:"Paşa Kılıcı",latin:"Dracaena trifasciata",x:95,y:420,
+ toxic:true,moist:55,target:25,type:2,
+ info:"Kedi ve köpeklerde sindirim sistemi rahatsızlıklarına neden olabilir."},
+ {name:"Deve Tabanı",latin:"Monstera deliciosa",x:700,y:420,
+ toxic:true,moist:15,target:45,type:3,
+ info:"Çiğnendiğinde ağızda tahrişe neden olabilir."},
+ {name:"Aşk Merdiveni",latin:"Nephrolepis exaltata",x:400,y:145,
+ toxic:false,moist:30,target:60,type:4,
+ info:"Boston eğrelti otu kedi ve köpekler için genel olarak toksik kabul edilmez."}
+];
+
+let plants=[],score=0,selected=-1;
+let player={x:400,y:390};
+let particles=[];
+let playing=false;
+const keys={};
+const canvas=document.getElementById("room");
+const ctx=canvas.getContext("2d");
+
+function show(id){
+ document.querySelectorAll("section").forEach(s=>s.classList.add("hidden"));
+ document.getElementById(id).classList.remove("hidden");
+ playing=id==="game";
+ Object.keys(keys).forEach(k=>delete keys[k]);
 }
 
-function howToPlay() {
-  document.getElementById("menu").innerHTML = `
-    <h1>Nasıl Oynanır?</h1>
-    <p>🔍 Bitkileri incele.</p>
-    <p>⚠️ Zehirli bitkileri belirle.</p>
-    <p>🐈 Evcil hayvanları koru.</p>
-    <p>💧 Bitkileri ihtiyaçlarına göre sula.</p>
-    <p>🏆 Görevleri tamamla ve puan kazan.</p>
-    <button onclick="location.reload()">Ana Menü</button>
-  `;
+function start(){
+ plants=data.map(p=>({...p,known:false,safe:false,care:false}));
+ score=0;
+ selected=-1;
+ particles=[];
+ player={x:400,y:390};
+ show("game");
+ update();
 }
 
-function encyclopedia() {
-  document.getElementById("menu").innerHTML = `
-    <h1>Bitki Rehberi</h1>
-    <p>🌿 Difenbahya — Toksik</p>
-    <p>🌿 Deve tabanı — Toksik</p>
-    <p>🌿 Paşa kılıcı — Evcil hayvanlar için toksik</p>
-    <p>🌱 Kurdele çiçeği — Kedi ve köpekler için
-    genel olarak toksik değil</p>
-    <button onclick="location.reload()">Ana Menü</button>
-  `;
+function openGuide(){
+ document.getElementById("guideList").innerHTML=data.map(p=>
+ `<article><h3>${p.name}</h3><i>${p.latin}</i>
+ <p>${p.toxic?"⚠ Evcil hayvanlar için toksik":"✓ Kedi ve köpekler için genel olarak toksik değil"}</p>
+ <p>${p.info}</p></article>`).join("");
+ show("guide");
 }
+
+function rect(x,y,w,h,color){
+ ctx.fillStyle=color;
+ ctx.fillRect(x,y,w,h);
+}
+function ellipse(x,y,rx,ry,color){
+ ctx.beginPath();
+ ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);
+ ctx.fillStyle=color;
+ ctx.fill();
+}
+function rounded(x,y,w,h,r,color){
+ ctx.beginPath();
+ ctx.roundRect(x,y,w,h,r);
+ ctx.fillStyle=color;
+ ctx.fill();
+}
+function line(x,y,x2,y2,color,width){
+ ctx.beginPath();
+ ctx.moveTo(x,y);
+ ctx.lineTo(x2,y2);
+ ctx.strokeStyle=color;
+ ctx.lineWidth=width;
+ ctx.stroke();
+}
+function text(t,x,y,size,color){
+ ctx.font=size+"px Arial";
+ ctx.fillStyle=color;
+ ctx.textAlign="center";
+ ctx.fillText(t,x,y);
+}
+
+function drawRoom(){
+ rect(0,0,800,540,"#d5b38d");
+ for(let y=110;y<540;y+=30){
+  line(0,y,800,y,"#bd9975",1);
+  for(let x=(y%60?0:70);x<800;x+=140)
+   line(x,y,x,y+30,"#bd9975",1);
+ }
+ rect(0,0,800,110,"#dce6d2");
+ rect(0,102,800,10,"#f6eedf");
+ rounded(300,12,200,84,4,"#faf7ec");
+ rect(309,20,182,67,"#a5d4df");
+ line(400,20,400,87,"#fff",5);
+ line(309,54,491,54,"#fff",5);
+
+ // Kanepe
+ rounded(235,190,330,110,18,"#426f5b");
+ rounded(250,200,300,45,12,"#7ba38a");
+ rounded(260,250,135,38,10,"#91b49a");
+ rounded(405,250,135,38,10,"#91b49a");
+ rounded(268,208,42,35,8,"#d9b477");
+ rounded(485,208,42,35,8,"#e8ddbd");
+
+ // Hali ve sehpa
+ rounded(210,320,380,170,35,"#b99f7c");
+ rounded(220,330,360,150,30,"#e8dbc3");
+ ellipse(400,350,75,30,"#ad9879");
+ ellipse(400,340,75,30,"#855e40");
+ ellipse(400,335,68,25,"#b58a61");
+ rect(380,320,40,22,"#f2e8ce");
+ line(400,320,400,342,"#9a876c",2);
+
+ // Guvenli bitki alani
+ rounded(590,15,190,75,10,"#638b79");
+ text("GÜVENLİ ALAN",685,39,13,"#ffffff");
+ text("Korunaklı bitki bölmesi",685,60,10,"#ffffff");
+
+ // Kedi
+ ellipse(510,435,28,8,"#bca486");
+ ellipse(510,420,24,15,"#cf9459");
+ ellipse(490,405,15,15,"#e4b47c");
+ ctx.fillStyle="#e4b47c";
+ ctx.beginPath();
+ ctx.moveTo(477,397);
+ ctx.lineTo(477,380);
+ ctx.lineTo(490,392);
+ ctx.lineTo(503,380);
+ ctx.lineTo(504,399);
+ ctx.fill();
+ ellipse(485,405,2,3,"#343a30");
+ ellipse(495,405,2,3,"#343a30");
+ line(530,420,545,400,"#cf9459",7);
+}
+
+function drawPlant(p,i){
+ ctx.save();
+ ctx.translate(p.x,p.y);
+ ellipse(0,23,30,10,"#a58b6d");
+
+ if(selected===i){
+  ctx.strokeStyle="#fff0a0";
+  ctx.lineWidth=3;
+  ctx.beginPath();
+  ctx.ellipse(0,15,39,25,0,0,Math.PI*2);
+  ctx.stroke();
+ }
+
+ rounded(-24,-5,48,33,6,p.safe?"#6a9e9c":"#bc7953");
+ ellipse(0,-5,24,9,"#614b35");
+
+ for(let j=0;j<9;j++){
+  let a=(j-4)*0.27;
+  ctx.save();
+  ctx.rotate(a);
+  if(p.type===2){
+   ctx.beginPath();
+   ctx.moveTo(-7,0);
+   ctx.quadraticCurveTo(-13,-48,0,-85+Math.abs(j-4)*9);
+   ctx.quadraticCurveTo(13,-48,7,0);
+   ctx.fillStyle=j%2?"#4d8550":"#83a75b";
+   ctx.fill();
+   ctx.strokeStyle="#c8ce79";
+   ctx.lineWidth=2;
+   ctx.stroke();
+  }else if(p.type===1||p.type===4){
+   ctx.beginPath();
+   ctx.moveTo(0,0);
+   ctx.quadraticCurveTo(-25,-65,0,-76);
+   ctx.quadraticCurveTo(15,-35,0,0);
+   ctx.fillStyle=j%2?"#5c9a50":"#9ac46d";
+   ctx.fill();
+  }else{
+   line(0,0,0,-48,"#437747",3);
+   ellipse(0,-48,15,26,j%2?"#387e4c":"#6ca258");
+   line(0,-25,0,-69,"#a7c38b",1);
+  }
+  ctx.restore();
+ }
+ rounded(-28,35,56,7,3,"#e9e3d4");
+ rounded(-28,35,56*p.moist/100,7,3,"#55a9cf");
+ ellipse(30,-65,11,11,p.known?(p.toxic?"#b65e43":"#528e52"):"#e7d8b4");
+ text(p.known?(p.toxic?"!":"✓"):"?",30,-61,14,p.known?"white":"#534a35");
+ text(p.name,0,58,12,"#3b4334");
+ if(p.care)text("✓",0,-93,19,"#397846");
+ ctx.restore();
+}
+
+function drawPlayer(){
+ let x=player.x,y=player.y;
+ ellipse(x,y+15,18,7,"#9b896f");
+ rounded(x-12,y-10,24,30,8,"#356e50");
+ rounded(x-11,y+14,9,14,4,"#39483e");
+ rounded(x+2,y+14,9,14,4,"#39483e");
+ ellipse(x,y-23,15,16,"#efc49c");
+ ellipse(x,y-31,15,9,"#634733");
+ ellipse(x-5,y-23,2,2,"#40352b");
+ ellipse(x+5,y-23,2,2,"#40352b");
+ rounded(x-14,y-7,6,19,3,"#efc49c");
+ rounded(x+8,y-7,6,19,3,"#efc49c");
+}
+
+function move(dx,dy){
+ if(!playing)return;
+ player.x=Math.max(25,Math.min(775,player.x+dx));
+ player.y=Math.max(125,Math.min(505,player.y+dy));
+}
+
+function inspect(){
+ if(!playing)return;
+ let best=-1,dist=110;
+ plants.forEach((p,i)=>{
+  let d=Math.hypot(player.x-p.x,player.y-p.y);
+  if(d<dist){dist=d;best=i}
+ });
+ selected=best;
+ update(best<0?"Bir bitkiye daha fazla yaklaş.":"Bitki inceleme başladı.");
+}
+
+function update(message=""){
+ let done=plants.filter(p=>p.known&&p.care&&(!p.toxic||p.safe)).length;
+ document.getElementById("xp").textContent=score+" XP";
+ document.getElementById("progress").textContent=done+"/5";
+ document.getElementById("level").textContent=1+Math.floor(score/75);
+ document.getElementById("message").textContent=message;
+ let box=document.getElementById("details");
+ let p=plants[selected];
+
+ if(!p){
+  box.innerHTML="<p>Bir bitkiye yaklaş veya üzerine tıkla. Zehir riskini belirle ve bakımını tamamla.</p>";
+ }else{
+  box.innerHTML=`
+   <h2>${p.name}</h2>
+   <small>${p.latin}</small>
+   <p>Toprak nemi: ${p.moist}%</p>
+   <div class="bar"><div class="fill" style="width:${p.moist}%"></div></div>
+   ${!p.known?`
+    <p>Bu bitki kedi ve köpekler için toksik mi?</p>
+    <button class="danger" onclick="guess(true)">⚠ Zehirli</button>
+    <button onclick="guess(false)">Zehirli değil</button>
+   `:`
+    <p>${p.toxic?"⚠ Riskli bitki":"✓ Genel olarak toksik değil"}</p>
+    <p>${p.info}</p>
+    ${p.toxic&&!p.safe?'<button class="gold" onclick="protect()">Güvenli alana taşı</button>':""}
+    ${p.safe?"<p>✓ Güvenlik görevi tamamlandı.</p>":""}
+    ${!p.care?`
+     <p>Oyundaki hedef nem: %${p.target}</p>
+     <button onclick="water()">💧 Sula</button>
+     <button onclick="skipWater()">Sulama gerekmiyor</button>
+    `:"<p>✓ Bakım tamamlandı.</p>"}
+   `}
+  `;
+ }
+ if(done===5){
+  document.getElementById("finalScore").textContent=score+" XP kazandın!";
+  show("win");
+ }
+}
+
+function guess(value){
+ let p=plants[selected];
+ if(!p||p.known)return;
+ if(value===p.toxic){
+  p.known=true;
+  score+=20;
+  update("Doğru tespit! +20 XP");
+ }else{
+  update("Yanlış cevap. Tekrar düşün ve dene.");
+ }
+}
+
+function protect(){
+ let p=plants[selected];
+ if(!p||!p.known||!p.toxic||p.safe)return;
+ p.safe=true;
+ let count=plants.filter(q=>q.safe).length;
+ p.x=610+(count-1)*65;
+ p.y=125;
+ score+=15;
+ update("Güvenlik görevi tamamlandı! +15 XP");
+}
+
+function water(){
+ let p=plants[selected];
+ if(!p||!p.known||p.care)return;
+ if(p.moist>=p.target){
+  update("Toprak zaten yeterince nemli!");
+  return;
+ }
+ for(let i=0;i<20;i++){
+  particles.push({
+   x:p.x+Math.random()*40-20,
+   y:p.y-90-Math.random()*35,
+   life:40+Math.random()*20
+  });
+ }
+ p.moist=Math.min(p.target,p.moist+15);
+ if(p.moist>=p.target){
+  p.care=true;
+  score+=15;
+  update("Sulama tamamlandı! +15 XP");
+ }else update("Nem seviyesini tekrar kontrol et.");
+}
+
+function skipWater(){
+ let p=plants[selected];
+ if(!p||!p.known||p.care)return;
+ if(p.moist>=p.target){
+  p.care=true;
+  score+=15;
+  update("Doğru bakım kararı! +15 XP");
+ }else update("Toprak kuru. Sulama gerekiyor.");
+}
+
+canvas.addEventListener("click",e=>{
+ let r=canvas.getBoundingClientRect();
+ let x=(e.clientX-r.left)*800/r.width;
+ let y=(e.clientY-r.top)*540/r.height;
+ let i=plants.findIndex(p=>Math.abs(x-p.x)<45&&y>p.y-100&&y<p.y+65);
+ if(i>=0){
+  selected=i;
+  player.x=plants[i].x<400?plants[i].x+55:plants[i].x-55;
+  player.y=Math.max(130,plants[i].y+35);
+  update("Bitki inceleme başladı.");
+ }
+});
+
+document.addEventListener("keydown",e=>{
+ if(!playing)return;
+ let k=e.key.toLowerCase();
+ if(["arrowup","arrowdown","arrowleft","arrowright","w","a","s","d","e"].includes(k)){
+  e.preventDefault();
+  keys[k]=true;
+  if(k==="e"&&!e.repeat)inspect();
+ }
+});
+document.addEventListener("keyup",e=>keys[e.key.toLowerCase()]=false);
+window.addEventListener("blur",()=>Object.keys(keys).forEach(k=>delete keys[k]));
+
+function loop(){
+ if(playing){
+  if(keys.arrowleft||keys.a)move(-3,0);
+  if(keys.arrowright||keys.d)move(3,0);
+  if(keys.arrowup||keys.w)move(0,-3);
+  if(keys.arrowdown||keys.s)move(0,3);
+  drawRoom();
+  plants.forEach(drawPlant);
+  drawPlayer();
+  particles.forEach(p=>{
+   ellipse(p.x,p.y,3,6,"#55bce8");
+   p.y+=3;
+   p.life--;
+  });
+  particles=particles.filter(p=>p.life>0);
+ }
+ requestAnimationFrame(loop);
+}
+loop();
 </script>
-
 </body>
 </html>
