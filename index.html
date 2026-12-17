@@ -1,199 +1,59 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="tr">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BitkiGuard | Yeşil Dedektif</title>
+<meta name="theme-color" content="#142e28">
+<title>BitkiGuard | Evde Güvenlik Simülasyonu</title>
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#102c24;
- color:#f4edda;
-}
-button{
- background:#35684d;
- color:white;
- border:1px solid #91aa82;
- padding:13px 20px;
- border-radius:10px;
- cursor:pointer;
- font-size:15px;
- margin:5px;
- transition:.2s;
-}
-button:hover{
- background:#528665;
- transform:translateY(-2px);
-}
-.gold{
- background:#dfc38a;
- color:#17382a;
- font-weight:bold;
-}
-.menu{
- max-width:680px;
- margin:7vh auto;
- padding:45px 25px;
- text-align:center;
- border:1px solid #ac9768;
- border-radius:25px;
- background:linear-gradient(145deg,#294e38,#122e24);
- box-shadow:0 20px 80px #0005;
-}
-h1{color:#e8ce91;font-size:clamp(32px,7vw,65px);margin:10px}
-h2{color:#b9d4a5}
-p{line-height:1.6}
-.hidden{display:none!important}
-.logo{font-size:80px}
-.menu button{display:block;width:85%;margin:15px auto}
-#game{max-width:1200px;margin:auto;padding:16px}
-.header{
- display:flex;
- align-items:center;
- justify-content:space-between;
- flex-wrap:wrap;
- gap:10px;
-}
-.stats{
- display:flex;
- gap:12px;
- flex-wrap:wrap;
- margin:12px 0;
-}
-.stat{
- flex:1;
- min-width:100px;
- background:#24483a;
- padding:15px;
- border-radius:12px;
-}
-.stat strong{display:block;color:#e8ce91;font-size:24px}
-.layout{
- display:grid;
- grid-template-columns:2fr 1fr;
- gap:15px;
-}
-canvas{
- width:100%;
- background:#e8dcc6;
- border-radius:15px;
- display:block;
- touch-action:none;
-}
-.panel{
- background:#234538;
- border:1px solid #53775d;
- border-radius:15px;
- padding:20px;
-}
-.bar{
- background:#132e25;
- height:12px;
- border-radius:10px;
- overflow:hidden;
-}
-.fill{
- height:100%;
- background:#6ebbd8;
- transition:width .4s;
-}
-.controls{text-align:center;margin:10px}
-.controls button{min-width:48px}
-#message{color:#e8ce91;min-height:40px}
-.danger{background:#914c3d}
-small{color:#b5cbb6}
-#guide article{
- text-align:left;
- background:#234538;
- border-radius:12px;
- padding:15px;
- margin:12px 0;
-}
-@media(max-width:750px){
- .layout{grid-template-columns:1fr}
- .menu{margin:20px 12px}
-}
+:root{color-scheme:light;--ink:#152e28;--muted:#65766d;--green:#286b52;--green-dark:#174b39;--green-pale:#e4f0e8;--surface:#fff;--line:#dce5dd;--bg:#f0f3ed;--red:#b63335;--shadow:0 16px 48px #153e2810}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);font-size:14px}button,input{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:12px 15px;font-weight:700;line-height:1.25;color:var(--ink);background:#e8ede7;transition:background .16s,transform .16s,box-shadow .16s}button:hover:not(:disabled){filter:brightness(.97);transform:translateY(-1px)}button:focus-visible,a:focus-visible{outline:3px solid #adba68;outline-offset:3px}button:disabled{cursor:not-allowed;opacity:.48;transform:none}.primary,.gold{background:var(--green);color:white}.primary:hover{background:var(--green-dark)}.danger{background:var(--red);color:white}.outline{border:1px solid #cfdcd2;background:white}.hidden{display:none!important}h1,h2,h3,h4,p{margin:0}h1{font-size:clamp(25px,3vw,36px);letter-spacing:-1.3px;line-height:1.15}h2{font-size:21px;letter-spacing:-.5px}h3{font-size:15px}p{line-height:1.55}small,.muted{color:var(--muted);font-size:12px}svg{vertical-align:middle}.shell{max-width:1550px;margin:auto;padding:0 30px 35px}.topbar{height:74px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:18px}.brand{display:flex;align-items:center;gap:12px;font-size:21px;font-weight:850;letter-spacing:-1px}.brand-mark{width:39px;height:39px;border-radius:12px;background:var(--green-dark);display:grid;place-items:center;color:#e1f1bf;box-shadow:0 4px 8px #23523d22}.brand-mark svg{width:24px;height:24px}.brand-sub{font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.2px;display:block}.header-actions{display:flex;align-items:center;gap:8px}.header-actions button{font-size:12px;padding:10px 12px}.stage-nav{display:flex;gap:5px;align-items:center;background:#e3eae2;border-radius:999px;padding:4px}.stage-chip{font-size:11px;color:#6c7971;font-weight:700;padding:7px 12px;border-radius:999px;white-space:nowrap}.stage-chip.active{background:#fff;color:var(--green-dark);box-shadow:0 2px 5px #173b2220}.stage-chip.done{color:var(--green)}.page-heading{display:flex;gap:18px;align-items:center;justify-content:space-between;padding:24px 0 20px}.chapter-kicker{font-size:12px;font-weight:800;letter-spacing:1.25px;color:var(--green);margin-bottom:6px;text-transform:uppercase}.subtitle{color:var(--muted);margin-top:5px;font-size:14px}.metrics{display:flex;gap:10px}.metric{background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 15px;min-width:100px}.metric span{display:block;font-size:10px;font-weight:750;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}.metric strong{font-size:21px;display:block;letter-spacing:-.5px;margin-top:4px;font-variant-numeric:tabular-nums}.metric .xpval{font-size:16px;color:var(--green)}.workspace{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:16px;align-items:start}.scene-card,.side-card,.task-guide,.menu-card,.quiz-card{border:1px solid var(--line);background:white;border-radius:17px;box-shadow:var(--shadow);overflow:hidden}.scene-header{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:13px 17px}.scene-header strong{font-size:14px}.live{display:flex;gap:6px;align-items:center;font-size:11px;font-weight:700;color:var(--green)}.live:before{content:"";width:7px;height:7px;border-radius:50%;background:#47a473;box-shadow:0 0 0 4px #47a4731c}.scene{position:relative;width:100%;aspect-ratio:1.52;overflow:hidden;background:radial-gradient(ellipse at 50% 25%,#d9ddd0,#8e9f8c);isolation:isolate;touch-action:none}#room,#quizVisual canvas{display:block;width:100%;height:100%;outline:none}.scene-labels{position:absolute;inset:0;pointer-events:none;z-index:2}.plant-tag,.safe-tag{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font-size:clamp(9px,.9vw,12px);font-weight:800;border-radius:7px;background:#fffffff0;box-shadow:0 2px 8px #243a3530;border:1px solid #fff;padding:5px 8px;line-height:1;pointer-events:auto;max-width:100%;color:#203b30;text-overflow:ellipsis;overflow:hidden}.plant-tag.selected{background:#1c5d45;color:white;border:1px solid #b1dcc6;z-index:3}.plant-tag.completed:before{content:"✓ ";color:#2f9862}.plant-tag.selected.completed:before{color:#d1f4d6}.plant-tag.alert{background:#fff0e9;color:#aa332b;border-color:#e7b1aa;border-radius:7px}.safe-tag{pointer-events:none;background:#ad3435;color:white;border:1px solid #f3a8a2;box-shadow:0 3px 8px #411b1b35;padding:7px 10px;letter-spacing:.4px;text-transform:uppercase}.scene-hud{position:absolute;left:12px;top:12px;padding:9px 12px;background:#173b31e8;color:white;border-radius:9px;z-index:3;font-size:11px;line-height:1.5;max-width:65%;pointer-events:none}.scene-hud b{display:block;font-size:12px}.scene-hud small{color:#daeadf}.scene-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 15px}.controls{display:flex;gap:5px;align-items:center;flex-wrap:wrap}.controls button{padding:9px 11px;background:#eef2ee;border:1px solid #dae3d9;font-size:14px;min-width:35px}.controls .primary{color:white;background:var(--green);font-size:12px}.control-caption{font-size:11px;color:var(--muted);text-align:right;max-width:205px}.plant-track{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:0 15px 14px}.track-item{padding:9px 5px;font-size:11px;border:1px solid #e1e8df;background:#f6f8f5;text-align:center;min-width:0;white-space:normal;overflow-wrap:anywhere}.track-item.done{background:#e9f4e9;border-color:#b8dbc1;color:#21613e}.track-item:disabled{opacity:1;cursor:default}.track-item.active{outline:2px solid #438162;outline-offset:-1px}.side-card{padding:18px;min-width:0}.side-card + .side-card{margin-top:12px}.side-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}.side-title h2{font-size:18px}.status-pill{padding:5px 9px;background:var(--green-pale);color:var(--green-dark);font-size:10px;font-weight:800;border-radius:20px;white-space:nowrap}.mission-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:11px}.mission-list li{display:flex;align-items:flex-start;gap:10px;font-size:12px;color:#41584b;line-height:1.4}.step-dot{flex:0 0 22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#e6ede7;color:#567164;font-weight:800;font-size:11px}.mission-list b{display:block;color:var(--ink);font-size:12px}.mission-list li.current .step-dot{background:var(--green);color:white}.mission-list li.checked .step-dot{background:#d4ead9;color:#267246}.mission-list li span:last-child{padding-top:2px}.side-note{border-top:1px solid var(--line);padding-top:11px;margin-top:13px;color:var(--muted);font-size:11px;line-height:1.5}.task-progress{height:6px;border-radius:5px;background:#e4ebe4;margin:12px 0;overflow:hidden}.task-progress div{height:100%;border-radius:5px;background:var(--green);transition:width .24s}.selection-empty{text-align:center;padding:18px 5px;color:var(--muted)}.empty-icon{width:48px;height:48px;border:1px solid #dce8df;border-radius:14px;margin:0 auto 10px;display:grid;place-items:center;background:#edf5ee;color:var(--green);font-size:25px}.selection-empty p{font-size:13px}.plant-heading{padding-bottom:12px;border-bottom:1px solid var(--line)}.plant-heading h2{font-size:23px;line-height:1.1}.plant-heading em{color:var(--muted);display:block;font-size:12px;margin:5px 0 0}.question{margin:14px 0 10px;font-weight:700;font-size:13px}.button-stack{display:grid;gap:7px;margin-top:11px}.button-stack button{width:100%;text-align:center}.risk-callout{padding:10px 11px;border-radius:9px;margin-top:12px;background:#e8f3ea;color:#245c3f;font-size:12px;line-height:1.45}.risk-callout.red{background:#fff0ed;color:#a2292e;border:1px solid #f2cbc5}.risk-callout strong{display:block;margin-bottom:3px}.sensor-card{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}.sensor-title{font-size:12px;font-weight:800;color:var(--muted);display:flex;justify-content:space-between;align-items:center}.sensor-title span{color:var(--ink);font-size:13px}.sensor-value{display:flex;align-items:baseline;gap:8px;margin:5px 0}.sensor-value strong{font-size:32px;letter-spacing:-1px;font-variant-numeric:tabular-nums}.sensor-value span{font-size:11px;font-weight:800;color:var(--green)}.meter{height:13px;position:relative;background:#edf0eb;border-radius:5px;overflow:hidden;margin:8px 0}.meter .range{position:absolute;height:100%;background:#abd8aa88;z-index:2;border-left:1px solid #4ba369;border-right:1px solid #4ba369}.meter .fill{height:100%;position:absolute;left:0;background:linear-gradient(90deg,#a5ccd9,#3b92b6);border-radius:5px;transition:width .4s}.scale{display:flex;justify-content:space-between;font-size:10px;color:var(--muted)}.watering-method{font-size:11px;color:var(--muted);margin-top:9px;line-height:1.5}.doses{display:flex;align-items:center;gap:5px;margin:10px 0}.doses button{flex:1;background:#f1f5f1;border:1px solid #dde7de;font-size:11px;padding:9px 3px}.doses button.selected{background:#deede3;border:1px solid #82ac94;color:#235e40}.water-button{background:#176f93;color:#fff;min-height:42px;position:relative;overflow:hidden}.water-button.busy:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#fff0,#ffffff36,#fff0);animation:pour .9s linear infinite}@keyframes pour{from{transform:translateX(-100%)}to{transform:translateX(100%)}}.water-summary{font-size:11px;display:flex;justify-content:space-between;color:var(--muted);margin-top:9px}.msg{margin-top:12px;padding:9px;border-radius:8px;color:#284b3a;background:#f0f5ef;font-size:12px;line-height:1.45}.msg:empty{display:none}.msg.warning{color:#a33b25;background:#fff0e4}.confirmation{position:fixed;inset:0;background:#0e241fc0;backdrop-filter:blur(5px);display:grid;place-items:center;z-index:150;padding:18px}.modal{width:min(460px,100%);border-radius:20px;background:#fff;overflow:hidden;box-shadow:0 25px 90px #091c18a0;outline:none}.modal-top{background:#fff0ec;color:#ad3031;padding:23px 25px 18px;display:flex;gap:14px;align-items:center;border-bottom:1px solid #f3ccc8}.modal-icon{background:#b63335;color:white;width:46px;height:46px;display:grid;place-items:center;border-radius:13px;font-size:25px;font-weight:850;flex:0 0 46px}.modal-top h2{font-size:20px;line-height:1.2}.modal-body{padding:23px 25px}.modal-body h3{font-size:19px;margin-bottom:9px}.modal-body p{margin-bottom:12px;color:#4f6158}.modal-body .danger{width:100%;margin-top:8px;padding:14px}.modal-body .success-note{background:#edf5ed;color:#335d43;padding:11px;border-radius:9px;font-size:12px}.modal.neutral .modal-top{background:#e7f2e9;color:var(--green);border-color:#c5dccb}.modal.neutral .modal-icon{background:var(--green)}.menu-wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:0;min-height:570px;margin:30px auto;max-width:1200px;border-radius:22px;background:#fff;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow)}.menu-copy{padding:clamp(26px,5vw,60px);display:flex;flex-direction:column;justify-content:center}.menu-copy h1{font-size:clamp(39px,6vw,70px);line-height:.99;letter-spacing:-3px;margin:9px 0 17px}.menu-copy h1 span{color:var(--green)}.menu-copy p{font-size:16px;color:#53695d;max-width:440px;margin-bottom:22px}.menu-copy .cta{font-size:16px;max-width:330px;padding:15px}.menu-links{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap}.menu-links button{font-size:12px}.menu-art{background:#95ae98;position:relative;min-height:300px;overflow:hidden}.menu-art #room{height:100%;position:absolute;inset:0}.menu-art .menu-scene-label{position:absolute;left:18px;bottom:18px;background:#173c31ed;color:#fff;padding:11px 15px;border-radius:10px;font-size:12px;line-height:1.4;z-index:2}.menu-art .menu-scene-label b{font-size:14px;display:block}.menu-steps{display:flex;flex-direction:column;gap:11px;margin:7px 0 24px}.menu-steps div{display:flex;align-items:center;gap:10px;font-size:12px;color:#40574b}.menu-steps b{color:var(--green);font-size:12px;background:#e3f0e6;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;flex:0 0 26px}.simple-page{max-width:900px;margin:30px auto}.menu-card,.quiz-card{padding:clamp(20px,4vw,36px)}.menu-card h1{margin-bottom:10px}.menu-card p{color:#53695d;margin:7px 0}.menu-card .primary,.menu-card .outline{margin-top:15px}.guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0}.guide-grid article,.review-row{border:1px solid var(--line);padding:13px;border-radius:10px}.guide-grid h3{font-size:16px}.guide-grid p{font-size:12px}.guide-grid small{font-style:italic}.quiz-layout{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center}.quiz-visual{aspect-ratio:1.1;background:radial-gradient(ellipse at center,#e8eee4,#a4b6a9);border-radius:13px;overflow:hidden}.quiz-info h1{font-size:29px;margin:12px 0 5px}.quiz-info .question{font-size:16px}.feedback{padding:12px 14px;margin:12px 0;border-radius:10px;background:#e4f2e6;color:#25593b;font-size:13px;line-height:1.5}.feedback.wrong{background:#ffefea;color:#a3322d}.quiz-score-display{font-weight:800;font-variant-numeric:tabular-nums;color:var(--green)}.result-hero{background:#e9f3e8;padding:20px;border-radius:13px;display:flex;justify-content:space-between;align-items:center;gap:16px;margin:14px 0}.result-hero strong{font-size:42px;letter-spacing:-1px}.review-list{display:flex;flex-direction:column;gap:7px;margin-top:12px}.review-row{display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:start}.review-row .result-icon{width:30px;height:30px;border-radius:7px;display:grid;place-items:center;background:#e1f3e6;color:#1c7951;font-weight:800}.review-row .result-icon.bad{background:#ffe6e3;color:#b63335}.review-row p{font-size:12px;color:var(--muted)}.help-item{margin-top:19px;padding:14px 0;border-top:1px solid var(--line)}.help-item h3{font-size:17px}
+#bai-toggle{position:fixed;bottom:15px;right:16px;z-index:70;border-radius:999px;box-shadow:0 5px 20px #17382d35;background:var(--green-dark);color:white;font-weight:800;font-size:12px}#bai{position:fixed;bottom:70px;right:16px;z-index:71;width:min(380px,calc(100vw - 32px));max-height:calc(100dvh - 90px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:17px;padding:16px;box-shadow:0 20px 60px #183d3445}#bai header{display:flex;justify-content:space-between;align-items:center}#bai-log{height:220px;max-height:30vh;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:10px 0}#bai-log p{padding:10px;border-radius:12px;background:#eaf1eb;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}#bai-log .bai-user{background:#d9eadf;align-self:flex-end}#bai form{display:flex;gap:5px;margin:9px 0}#bai input{min-width:0;flex:1;padding:10px;border-radius:8px;border:1px solid #c2d1c5;font-size:14px}#bai button{font-size:11px;padding:8px}#bai-chips{display:flex;gap:5px;flex-wrap:wrap}#bai a{color:#24674c}
+@media(max-width:1100px){.shell{padding:0 20px 50px}.workspace{grid-template-columns:minmax(0,1fr) 305px}.stage-chip{padding:7px 8px}.metric{min-width:83px;padding:8px 12px}.side-card{padding:14px}.scene{aspect-ratio:1.38}}
+@media(max-width:850px){.shell{padding:0 12px 45px}.topbar{height:65px}.stage-nav{display:none}.workspace{grid-template-columns:1fr}.page-heading{align-items:flex-start;flex-direction:column;padding:18px 0 13px;gap:10px}.metrics{width:100%}.metric{flex:1}.scene{aspect-ratio:1.35;touch-action:pan-y}.side-card{padding:16px}.sidebar{display:flex;flex-direction:column-reverse;gap:12px}.side-card+.side-card{margin:0}.scene-labels .plant-tag{font-size:10px}.menu-wrap{grid-template-columns:1fr;margin:16px auto}.menu-copy{padding:24px}.menu-art{min-height:360px;order:-1}.brand{font-size:19px}.brand-sub{font-size:10px}}
+@media(max-width:500px){.header-actions .help-nav{display:none}.scene-hud{left:7px;top:7px;font-size:9px;padding:6px 8px;max-width:58%}.scene-hud b{font-size:10px}.scene-hud small{font-size:9px}.scene-bottom{padding:8px;gap:5px}.controls{gap:3px}.controls button{min-width:28px;padding:7px;font-size:12px}.control-caption{font-size:9px;max-width:100px}.plant-track{padding:0 8px 9px;gap:5px;grid-template-columns:repeat(3,minmax(0,1fr))}.track-item{font-size:11px;padding:9px 5px;min-height:44px}.controls button{min-width:39px;min-height:40px}.scene{min-height:270px}.plant-tag{min-height:28px;min-width:28px}.quiz-layout,.guide-grid{grid-template-columns:1fr}.menu-art{min-height:270px}.menu-copy h1{font-size:42px;letter-spacing:-1.8px}.safe-tag{font-size:9px;padding:5px}.scene-labels .plant-tag{font-size:10px;padding:4px 5px}.scene-header{padding:10px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-
-<section id="menu" class="menu">
- <div class="logo">🌿</div>
- <small>DOĞAYI KEŞFET • HAYATI KORU</small>
- <h1>BitkiGuard</h1>
- <h2>YEŞİL DEDEKTİF</h2>
- <p>Bir ev, gizli tehlikeler ve seni bekleyen bitkiler.
- Evcil dostlarını koru ve gerçek bir bitki dedektifi ol!</p>
- <button class="gold" onclick="start()">▶ Maceraya Başla</button>
- <button onclick="show('help')">🎮 Nasıl Oynanır?</button>
- <button onclick="openGuide()">📖 Bitki Ansiklopedisi</button>
- <small>Eğitici macera oyunu • Sürüm 4.2</small>
+<div class="shell">
+<header class="topbar">
+ <div class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 21V10M12 13C4 13 3 8 3 3c6 0 10 3 9 10ZM12 16c7 0 9-4 9-9-5 0-9 3-9 9Z"/></svg></span><span>BitkiGuard<span class="brand-sub">Evde güvenlik simülasyonu</span></span></div>
+ <nav id="stageNav" class="stage-nav hidden" aria-label="Seviyeler"><span class="stage-chip" data-level="1">1 · Bitki bakımı</span><span class="stage-chip" data-level="2">2 · Bebeği koru</span><span class="stage-chip" data-level="3">3 · Bilgi sınavı</span></nav>
+ <div class="header-actions"><button class="outline help-nav" onclick="openHelp()">Yönergeler</button><button class="outline" id="menuButton" onclick="goMenu()">Ana menü</button></div>
+</header>
+<main>
+<section id="menu">
+ <div class="menu-wrap"><div class="menu-copy">
+ <div class="chapter-kicker">Yeşil Dedektif · Eğitim simülasyonu</div>
+ <h1>Güvenli bir ev.<br><span>Sağlıklı bitkiler.</span></h1>
+ <p>Salon bitkilerini incele, riskleri tanı, toprak nemini ölç ve evdeki canlıları koru.</p>
+ <div class="menu-steps"><div><b>1</b> Bitkileri tanı ve sulama görevlerini tamamla.</div><div><b>2</b> Bebek yaklaşmadan riskli bitkileri güvenli alana taşı.</div><div><b>3</b> Öğrendiklerini 10 soruluk sınavda test et.</div></div>
+ <button class="primary cta" onclick="start()">Simülasyonu başlat　→</button>
+ <div class="menu-links"><button class="outline" onclick="openHelp()">Nasıl oynanır?</button><button class="outline" onclick="openGuide()">Bitki ansiklopedisi</button></div>
+ </div><div id="menuArt" class="menu-art"><div class="menu-scene-label"><b>İnteraktif salon ortamı</b>Keşfet · İncele · Koru</div></div></div>
 </section>
-
-<section id="help" class="menu hidden">
- <h2>Nasıl Oynanır?</h2>
- <p>🎮 WASD veya ok tuşlarıyla hareket et.</p>
- <p>🔍 Bitkilere yaklaş ve E tuşuna bas.</p>
- <p>⚠ Bitkinin toksik olup olmadığını belirle.</p>
- <p>🐈 Riskli bitkileri güvenli alana taşı.</p>
- <p>💧 Toprak nemini kontrol ederek sula.</p>
- <p>🏆 Bütün görevleri tamamla.</p>
- <button onclick="show('menu')">Ana Menü</button>
-</section>
-
-<section id="guide" class="menu hidden">
- <h2>Bitki Ansiklopedisi</h2>
- <div id="guideList"></div>
- <button onclick="show('menu')">Ana Menü</button>
-</section>
-
 <section id="game" class="hidden">
- <div class="header">
-  <h2>🌿 BitkiGuard</h2>
-  <button onclick="show('menu')">Ana Menü</button>
- </div>
- <small id="chapter">BÖLÜM 01 — EVDEKİ GİZLİ TEHLİKE</small>
- <div class="stats">
-  <div class="stat">Deneyim<strong id="xp">0 XP</strong></div>
-  <div class="stat">Görevler<strong id="progress">0/5</strong></div>
-  <div class="stat">Seviye<strong id="level">1</strong></div>
- </div>
- <div class="layout">
-  <div>
-   <canvas id="room" width="800" height="540"></canvas>
-   <div class="controls">
-    <button onclick="move(-20,0)">←</button>
-    <button onclick="move(0,-20)">↑</button>
-    <button onclick="move(0,20)">↓</button>
-    <button onclick="move(20,0)">→</button>
-    <button class="gold" onclick="inspect()">İncele (E)</button>
-   </div>
-   <small>Ok tuşlarıyla hareket et veya bitkilere tıkla.</small>
-  </div>
-  <div class="panel">
-   <h3>🔍 Dedektif Görevleri</h3>
-   <div id="details"></div>
-   <p id="message"></p>
-  </div>
+ <div class="page-heading"><div><div id="chapter" class="chapter-kicker">Seviye 01</div><h1 id="chapterTitle">Bitki bakımı ve güvenlik</h1><p class="subtitle" id="chapterSub">Salondaki 5 bitkiyi incele ve bakım görevlerini tamamla.</p></div>
+ <div class="metrics"><div class="metric"><span>Görevler</span><strong id="progress">0 / 5</strong></div><div class="metric"><span>Deneyim</span><strong class="xpval" id="xp">0 XP</strong></div><div class="metric"><span>Seviye</span><strong id="level">01</strong></div></div></div>
+ <div class="workspace">
+ <div class="scene-card"><div class="scene-header"><strong id="sceneTitle">Salon · Etkileşimli ortam</strong><span class="live" id="sceneStatus">Simülasyon aktif</span></div>
+ <div id="scene" class="scene"><canvas id="room" aria-label="Etkileşimli üç boyutlu salon" tabindex="0"></canvas><div id="labels" class="scene-labels"></div><div class="scene-hud" id="sceneHud"><b>Keşif modu</b><small>Bitkiye tıkla veya yaklaşarak E tuşuna bas.</small></div></div>
+ <div class="scene-bottom"><div class="controls" id="controls"><button aria-label="Sola" onclick="move(-.35,0)">←</button><button aria-label="İleri" onclick="move(0,-.35)">↑</button><button aria-label="Geri" onclick="move(0,.35)">↓</button><button aria-label="Sağa" onclick="move(.35,0)">→</button><button class="primary" onclick="inspect()">İncele · E</button></div><div id="controlCaption" class="control-caption">WASD / yön tuşları<br>veya doğrudan bitkiye tıkla</div></div>
+ <div class="plant-track" id="plantTrack" aria-label="Bitki görevleri"></div></div>
+ <aside class="sidebar">
+ <div class="side-card"><div class="side-title"><h2>Görev yönergeleri</h2><span class="status-pill" id="guideProgress">0/5</span></div><div class="task-progress"><div id="taskFill"></div></div><ol class="mission-list" id="missions"></ol><p class="side-note" id="missionNote"></p></div>
+ <div class="side-card"><div class="side-title"><h2 id="panelTitle">Bitki inceleme</h2><span class="status-pill" id="selectionStatus">Seçim bekleniyor</span></div><div id="details"></div><p id="message" class="msg" role="status" aria-live="polite"></p></div>
+ </aside>
  </div>
 </section>
-
-<section id="between1" class="menu hidden"><h2>Seviye 1 tamamlandı!</h2><p>Şimdi yeni bitkilerle bebeği koruma zamanı.</p><button class="gold" onclick="newStage(2)">Seviye 2'ye geç</button></section>
-<section id="between2" class="menu hidden"><h2>Seviye 2 tamamlandı!</h2><p>Şimdi öğrendiğin 10 bitkiyle sınava hazırsın.</p><button class="gold" onclick="startQuiz()">Seviye 3'e geç</button></section>
-<section id="quiz" class="menu hidden"><h2>Seviye 3 — Bitki Bilgi Sınavı</h2><p id="quizProgress"></p><canvas id="quizCanvas" width="320" height="260" style="max-width:320px;margin:auto;background:#e8dcc6"></canvas><h2 id="quizName"></h2><p>Bu bitki seçilen canlı için zehirli mi?</p><button class="danger quizAnswer" onclick="quizAnswer(true)">Zehirli</button><button class="quizAnswer" onclick="quizAnswer(false)">Zehirli değil</button><p id="quizFeedback" aria-live="polite"></p><button id="quizNext" class="gold hidden" onclick="quizNext()">Devam et</button></section>
-<section id="win" class="menu hidden">
- <div class="logo">🏆</div>
- <h1>Ne öğrendik?</h1>
- <h2>Yeşil Dedektif Rozeti</h2>
- <p>Bütün bitkileri inceledin ve bakım görevlerini tamamladın.</p>
- <h2 id="finalScore"></h2><div id="summary" style="text-align:left"></div>
- <button class="gold" onclick="start()">Tekrar Oyna</button>
- <button onclick="show('menu')">Ana Menü</button>
-</section>
-
+<section id="help" class="hidden simple-page"><div class="menu-card"><h1>Simülasyon yönergeleri</h1><p>Üç seviyede bitki güvenliğini ve bakım kararlarını uygulayarak öğren.</p><div class="help-item"><h3>1. Bitki bakımı ve güvenlik</h3><p>WASD veya ok tuşlarıyla karakteri hareket ettir. Bitkiye yaklaşınca E'ye bas veya bitkinin adına tıkla. Kedi ve köpekler için riskini belirle. Tehlikeli bitkiyi güvenli alana taşı ve kırmızı öğrenme onayını tamamla.</p><p>Ardından toprak nem sensörünü kontrol et. Toprak kuruysa ölçülü dozla sula; yeterince nemliyse sulama yapmadan bakımı tamamla. Buradaki nem yüzdeleri ve su miktarları yalnızca eğitim amaçlı simülasyon değerleridir.</p></div><div class="help-item"><h3>2. Bebeği koru</h3><p>Bebek her bitkiye sırayla yaklaşır. Bitki riskliyse “Hayır, dokunma!” seçeneğiyle onu koru ve saksıyı güvenli alana taşı. Riskli olmayan bitkilerin de yenmemesi gerektiğini unutma.</p></div><div class="help-item"><h3>3. Bilgi sınavı</h3><p>İlk iki seviyedeki 10 bitkiyi sınıflandır. Doğru yanıt +10, yanlış yanıt −5 puan. Sonunda öğrenme raporunu incele.</p></div><button class="primary" onclick="closeHelp()">Geri dön</button></div></section>
+<section id="guide" class="hidden simple-page"><div class="menu-card"><h1>Bitki ansiklopedisi</h1><p>Simülasyondaki bitkiler ve risk değerlendirmeleri.</p><div id="guideList" class="guide-grid"></div><button class="primary" onclick="show('menu')">Ana menü</button></div></section>
+<section id="quiz" class="hidden simple-page"><div class="quiz-card"><div class="side-title"><div class="chapter-kicker">Seviye 03 · Bilgi sınavı</div><span class="quiz-score-display" id="quizProgress"></span></div><div class="task-progress"><div id="quizFill"></div></div><div class="quiz-layout"><div class="quiz-visual" id="quizVisual"></div><div class="quiz-info"><small id="quizContext"></small><h1 id="quizName"></h1><em id="quizLatin" class="muted"></em><p id="quizQuestion" class="question">Bu bitki zehirli mi?</p><div class="button-stack"><button class="danger quizAnswer" onclick="quizAnswer(true)">Zehirli</button><button class="outline quizAnswer" onclick="quizAnswer(false)">Zehirli değil</button></div><p class="feedback hidden" id="quizFeedback" aria-live="polite"></p><button id="quizNext" class="primary hidden" onclick="quizNext()">Sonraki soru →</button></div></div></div></section>
+<section id="win" class="hidden simple-page"><div class="menu-card"><div class="chapter-kicker">Simülasyon tamamlandı</div><h1>Ne öğrendik?</h1><p>Bitkileri tanıdın, bakımlarını yaptın ve evdeki canlıları korudun.</p><div class="result-hero"><div><small>Sınav puanı</small><br><strong id="finalScore">0 / 100</strong></div><div id="resultStats"></div></div><h2>Öğrenme raporu</h2><div id="summary" class="review-list"></div><p class="side-note">Gerçek hayatta bitkileri çocukların ve evcil hayvanların erişemeyeceği yerde tut. Zehirlenme şüphesinde bir sağlık uzmanına veya veterinere başvur.</p><button class="primary" onclick="start()">Tekrar oyna</button> <button class="outline" onclick="goMenu()">Ana menü</button></div></section>
+</main>
+</div>
+<div id="overlay" class="confirmation hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div id="modal" class="modal" tabindex="-1"><div class="modal-top"><span class="modal-icon" id="modalIcon">!</span><h2 id="modalTitle"></h2></div><div class="modal-body" id="modalBody"></div></div></div>
 <script>
 const data=[
  {name:"Difenbahya",latin:"Dieffenbachia",x:95,y:170,
@@ -222,423 +82,264 @@ const data2=[
 {name:"Salon Sarmaşığı",latin:"Epipremnum aureum",toxic:true,info:"Çiğnendiğinde ağızda tahriş yapabilir.",type:9}
 ].map((p,i)=>({...p,x:data[i].x,y:i===1?155:data[i].y,moist:40,target:40}));
 const allPlants=[...data,...data2];
-let stage=1,cat={x:510,y:435},targetIndex=-1,quiz=[],qi=0,quizScore=0,answers=[],locked=false;
-function newStage(n){
- stage=n;selected=-1;particles=[];player={x:400,y:390};cat={x:510,y:435};targetIndex=-1;
- plants=(n===1?data:data2).map(p=>({...p,known:false,safe:false,care:false}));
- document.getElementById('chapter').textContent=n===1?'BÖLÜM 01 — EVDEKİ GİZLİ TEHLİKE':'BÖLÜM 02 — BEBEĞİ KORU';
- show('game');update();
-}
-function nextCat(){
- targetIndex=plants.findIndex(p=>!p.care);
-}
-function catStep(){
- if(targetIndex<0||plants[targetIndex]?.care)nextCat();
- const p=plants[targetIndex];if(!p)return;
- const dx=p.x-cat.x,dy=p.y+40-cat.y,d=Math.hypot(dx,dy);
- if(d>8){cat.x+=dx/d*Math.min(1.3,d);cat.y+=dy/d*Math.min(1.3,d);}
-}
-function catDecision(stop){
- const p=plants[targetIndex];if(stage!==2||!playing||!p||p.care)return;
- if(stop!==p.toxic){update('Tekrar düşün: '+p.info);return;}
- p.known=true;p.care=true;
- if(stop){p.safe=true;const n=plants.filter(q=>q.safe).length;p.x=575+(n-1)*86;p.y=155;}
- score+=20;cat={x:510,y:435};nextCat();update(stop?'Hayır, dokunma! Bitki güvenli alana taşındı. +20 XP':'Doğru! Toksik değil, yine de bebeğin bitkiyi ağzına almasına izin verme. +20 XP');
-}
-function stageTwoPanel(message){
- const done=plants.filter(p=>p.care).length;
- document.getElementById('progress').textContent=done+'/5';
- document.getElementById('level').textContent='2';
- document.getElementById('xp').textContent=score+' XP';
- document.getElementById('message').textContent=message;
- if(done===5){document.getElementById('details').innerHTML='<h2>Seviye 2 tamamlandı!</h2><button class="gold" onclick="startQuiz()">Seviye 3’e geç →</button>';return;}
- if(targetIndex<0)nextCat();
- const p=plants[targetIndex];
- document.getElementById('details').innerHTML='<h2>'+p.name+'</h2><small>'+p.latin+'</small><p>Bebek bu bitkiye yaklaşıyor! Zehir riskini değerlendir.</p><button class="danger" onclick="catDecision(true)">Hayır, dokunma! Güvenli alana taşı</button><button onclick="catDecision(false)">Zehirli değil</button><p>Bebeklerin hiçbir salon bitkisini ağzına almasına izin verme.</p>';
-}
-function drawNewPlant(p,context=ctx){
- const g=context;g.save();g.translate(p.x,p.y);
- const leaf=(x,y,a,h,w,col)=>{g.save();g.translate(x,y);g.rotate(a);g.beginPath();g.moveTo(0,0);g.bezierCurveTo(-w,-h*.3,-w,-h*.7,0,-h);g.bezierCurveTo(w,-h*.7,w,-h*.3,0,0);let gr=g.createLinearGradient(-w,0,w,-h);gr.addColorStop(0,'#234b32');gr.addColorStop(.55,col);gr.addColorStop(1,'#a1c479');g.fillStyle=gr;g.fill();g.strokeStyle='#b3c995';g.lineWidth=.8;g.beginPath();g.moveTo(0,0);g.lineTo(0,-h+3);g.stroke();g.restore();};
- const oval=(x,y,rx,ry,col)=>{g.beginPath();g.ellipse(x,y,rx,ry,0,0,Math.PI*2);g.fillStyle=col;g.fill();};
- const stem=(x,y)=>{g.strokeStyle='#49763e';g.lineWidth=3;g.beginPath();g.moveTo(0,-5);g.quadraticCurveTo(x*.3,y*.7,x,y);g.stroke();};
- oval(0,28,35,8,'#0003');let pot=g.createLinearGradient(-28,0,28,0);pot.addColorStop(0,'#8c7259');pot.addColorStop(.4,'#e0c9a5');pot.addColorStop(1,'#9a795c');g.fillStyle=pot;g.beginPath();g.moveTo(-28,-5);g.lineTo(-21,30);g.quadraticCurveTo(0,38,21,30);g.lineTo(28,-5);g.fill();oval(0,-5,28,8,'#514333');
- if(p.type===5){for(let i=0;i<8;i++){let a=(i-3.5)*.25;leaf(0,-5,a,85+(i%3)*14,22,'#467e42');}for(let i of [-1,1]){stem(i*22,-128);g.save();g.translate(i*22,-128);g.rotate(i*.3);oval(0,-9,13,25,'#fff9e8');oval(2,-8,3,13,'#d9b95b');g.restore();}}
- if(p.type===6){for(let i=0;i<6;i++)leaf(0,-5,(i-2.5)*.48,65,22,'#538345');for(let s of [-1,1]){stem(s*35,-130);for(let j=0;j<3;j++){let x=s*(15+j*12),y=-105-j*13;for(let k=0;k<5;k++){let a=k*Math.PI*2/5;oval(x+Math.cos(a)*9,y+Math.sin(a)*9,10,8,'#e5a4d7');}oval(x,y,5,5,'#8d356e');}}}
- if(p.type===7){for(let i=0;i<11;i++)leaf(0,-5,(i-5)*.18,75+(i%4)*15,10,'#78a78a');}
- if(p.type===8){for(let i=0;i<10;i++)leaf(0,-5,(i-4.5)*.27,45+(i%3)*10,22,'#4d7549');for(let j=0;j<6;j++){let x=(j-2.5)*13,y=-65-(j%3)*9;stem(x,y);for(let k=0;k<5;k++){let a=k*Math.PI*2/5;oval(x+Math.cos(a)*7,y+Math.sin(a)*7,7,6,'#7855b9');}oval(x,y,3,3,'#f0c65b');}}
- if(p.type===9){for(let i=0;i<10;i++){let x=(i-4.5)*10,y=-35-(i%4)*19;stem(x,y);leaf(x,y,(i-4.5)*.2,48,21,i%2?'#a0b84e':'#438044');}}
- g.restore();
-}
-function startQuiz(){
- stage=3;quiz=[...allPlants];for(let i=quiz.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[quiz[i],quiz[j]]=[quiz[j],quiz[i]];}
- qi=0;quizScore=0;answers=[];locked=false;show('quiz');renderQuiz();
-}
-function renderQuiz(){
- const p=quiz[qi];locked=false;
- document.getElementById('quizProgress').textContent='Soru '+(qi+1)+' / '+quiz.length+' • Puan: '+quizScore;
- document.getElementById('quizName').textContent=p.name+(p.type>=5?' — Bebek için':' — Kedi için');
- const q=document.getElementById('quizCanvas').getContext('2d');q.clearRect(0,0,320,260);
- if(p.type<5&&realisticPlants.naturalWidth){const b=[[0,.207],[.207,.414],[.414,.574],[.574,.782],[.782,1]][p.type],sw=(b[1]-b[0])*realisticPlants.naturalWidth,sh=realisticPlants.naturalHeight*.92,h=240,w=h*sw/sh;q.drawImage(realisticPlants,b[0]*realisticPlants.naturalWidth,realisticPlants.naturalHeight*.04,sw,sh,160-w/2,10,w,h);}
- else if(p.type>=5){q.save();q.scale(1.35,1.35);drawNewPlant({...p,x:160/1.35,y:160},q);q.restore();}
- else{q.fillStyle='#234538';q.font='20px Arial';q.fillText(p.name,15,130);}
- document.getElementById('quizFeedback').textContent='';document.getElementById('quizNext').classList.add('hidden');document.querySelectorAll('.quizAnswer').forEach(b=>b.disabled=false);
-}
-function quizAnswer(v){
- if(locked||stage!==3)return;locked=true;const p=quiz[qi],ok=v===p.toxic;quizScore+=ok?10:-5;answers.push({p,ok});
- document.getElementById('quizProgress').textContent='Soru '+(qi+1)+' / '+quiz.length+' • Puan: '+quizScore;
- document.getElementById('quizFeedback').textContent=(ok?'Doğru! +10 puan. ':'Yanlış! -5 puan. ')+p.info;
- document.querySelectorAll('.quizAnswer').forEach(b=>b.disabled=true);document.getElementById('quizNext').classList.remove('hidden');
-}
-function quizNext(){if(!locked)return;if(++qi<quiz.length){renderQuiz();return;}const correct=answers.filter(a=>a.ok).length;document.getElementById('finalScore').textContent='Sınav puanı: '+quizScore+' / 100';document.getElementById('summary').innerHTML='<p>'+correct+' doğru • '+(10-correct)+' yanlış • Macera: '+score+' XP</p>'+answers.map(({p,ok})=>'<article><strong>'+(ok?'✓':'✗')+' '+p.name+'</strong><p>'+(p.toxic?'Zehirli':'Genel olarak toksik değil')+' — '+p.info+'</p></article>').join('')+'<p>Gerçek zehirlenme şüphesinde hemen veterinerle iletişime geç. Çocukta zehirlenme şüphesinde 114 UZEM veya acil durumda 112 ile iletişime geç. Bitkileri çocukların ve evcil hayvanların erişemeyeceği yerde tut.</p>';show('win');}
 
-let plants=[],score=0,selected=-1;
-let player={x:400,y:390};
-let particles=[];
-let playing=false;
-const keys={};
-const canvas=document.getElementById("room");
-const ctx=canvas.getContext("2d");
-
-function show(id){
- document.querySelectorAll("section").forEach(s=>s.classList.add("hidden"));
- document.getElementById(id).classList.remove("hidden");
- playing=id==="game";
- window.scrollTo(0,0);
- Object.keys(keys).forEach(k=>delete keys[k]);
-}
-
-function start(){score=0;newStage(1);}
-
-function openGuide(){
- document.getElementById("guideList").innerHTML=allPlants.map(p=>
- `<article><h3>${p.name}</h3><i>${p.latin}</i>
- <p>${p.toxic?"⚠ Evcil hayvanlar için toksik":"✓ Kedi ve köpekler için genel olarak toksik değil"}</p>
- <p>${p.info}</p></article>`).join("");
- show("guide");
-}
-
-function rect(x,y,w,h,color){
- ctx.fillStyle=color;
- ctx.fillRect(x,y,w,h);
-}
-function ellipse(x,y,rx,ry,color){
- ctx.beginPath();
- ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);
- ctx.fillStyle=color;
- ctx.fill();
-}
-function rounded(x,y,w,h,r,color){
- ctx.beginPath();
- ctx.roundRect(x,y,w,h,r);
- ctx.fillStyle=color;
- ctx.fill();
-}
-function line(x,y,x2,y2,color,width){
- ctx.beginPath();
- ctx.moveTo(x,y);
- ctx.lineTo(x2,y2);
- ctx.strokeStyle=color;
- ctx.lineWidth=width;
- ctx.stroke();
-}
-function text(t,x,y,size,color){
- ctx.font=size+"px Arial";
- ctx.fillStyle=color;
- ctx.textAlign="center";
- ctx.fillText(t,x,y);
-}
-
-function drawRoom(){
- const g=(x,y,X,Y,stops)=>{let a=ctx.createLinearGradient(x,y,X,Y);stops.forEach(([p,v])=>a.addColorStop(p,v));return a;};
- rect(0,0,800,540,g(0,110,0,540,[[0,'#b89470'],[1,'#e3c39b']]));
- for(let y=110;y<540;y+=30){for(let x=(y%60?0:-70);x<800;x+=140){rect(x,y,139,29,g(x,y,x,y+30,[[0,'#d9b58a'],[.5,'#cba477'],[1,'#b88e63']]));for(let k=0;k<7;k++){let yy=y+3+k*4;ctx.beginPath();ctx.moveTo(x,yy);ctx.bezierCurveTo(x+40,yy+Math.sin(k+x)*3,x+90,yy-2,x+139,yy);ctx.strokeStyle=k%2?'#8d60332b':'#fff2cb40';ctx.lineWidth=.65;ctx.stroke();}}}
- rect(0,0,800,110,g(0,0,0,110,[[0,'#e8e9dc'],[1,'#a9b8a3']]));rect(0,102,800,10,g(0,102,0,112,[[0,'#faf4e6'],[1,'#a79b87']]));
- rounded(294,8,212,91,5,'#87988a');rounded(300,12,200,84,4,'#faf7ec');rect(309,20,182,67,g(309,20,491,87,[[0,'#7cb5d0'],[.7,'#d7e8df'],[1,'#a4c5a2']]));
- for(let k=0;k<5;k++)ellipse(320+k*37,86,25,12,'#779b8270');
- line(400,20,400,87,'#fff8e9',5);line(309,54,491,54,'#fff8e9',5);
- ctx.save();ctx.beginPath();ctx.moveTo(309,110);ctx.lineTo(491,110);ctx.lineTo(680,400);ctx.lineTo(205,400);ctx.closePath();ctx.fillStyle=g(0,110,0,400,[[0,'#fff4be48'],[1,'#fff4be00']]);ctx.fill();ctx.restore();
- rounded(229,202,342,112,22,'#503d2c45');rounded(235,190,330,110,18,g(235,190,235,300,[[0,'#729a82'],[.5,'#426d58'],[1,'#294b40']]));
- rounded(250,200,300,45,12,g(250,200,250,245,[[0,'#a0bba2'],[1,'#608570']]));
- for(let x of [260,405]){rounded(x,250,135,38,10,g(x,250,x,288,[[0,'#a5c0a6'],[.8,'#769a80'],[1,'#537560']]));line(x+9,283,x+126,283,'#466b58',1);}
- for(let x of [237,541])rounded(x,220,22,72,9,g(x,220,x+22,220,[[0,'#557b64'],[.5,'#94b49a'],[1,'#3d6451']]));
- for(let [x,col] of [[268,'#d6ae73'],[485,'#e8ddbd']]){rounded(x+2,212,42,35,8,'#334c3b55');rounded(x,208,42,35,8,g(x,208,x+42,243,[[0,'#fff1d0'],[.4,col],[1,'#a58b64']]));}
- rounded(210,320,380,170,35,'#8e755a55');rounded(220,330,360,150,30,'#e8dbc3');
- for(let y=342;y<470;y+=3)line(240,y,560,y,y%2?'#b8a38444':'#fff7e244',.6);
- ellipse(407,358,78,30,'#72563b55');ellipse(400,350,75,30,'#785136');ellipse(400,335,75,28,g(325,315,475,355,[[0,'#d3a777'],[.5,'#b98758'],[1,'#825333']]));
- for(let k=0;k<5;k++){ctx.beginPath();ctx.ellipse(400,335,64-k*7,20-k*2,0,.2,2.8);ctx.strokeStyle='#70462438';ctx.lineWidth=.7;ctx.stroke();}
- rect(380,320,40,22,'#f2e8ce');line(400,320,400,342,'#9a876c',2);
- rounded(532,8,260,190,10,"#e9d5bd");rounded(532,8,260,30,8,"#a52e35");text("GÜVENLİ ALAN",662,28,15,"#ffffff");for(let j=0;j<3;j++){rounded(537+j*86,42,78,148,7,"#f5e8d5");}line(536,193,788,193,"#a52e35",3);
- if(stage===2){drawBaby();return;}
- ctx.save();
- ellipse(510,435,28,8,'#72563b45');ctx.beginPath();ctx.moveTo(527,421);ctx.quadraticCurveTo(550,416,543,398);ctx.strokeStyle='#bd8048';ctx.lineWidth=8;ctx.lineCap='round';ctx.stroke();ctx.lineCap='butt';
- ellipse(510,420,24,15,g(490,405,530,435,[[0,'#f1c58a'],[1,'#b77942']]));ellipse(490,405,15,15,g(475,390,505,420,[[0,'#f5d19d'],[1,'#c68d52']]));
- ctx.fillStyle='#d6a06a';ctx.beginPath();ctx.moveTo(477,397);ctx.lineTo(477,380);ctx.lineTo(490,392);ctx.lineTo(503,380);ctx.lineTo(504,399);ctx.fill();
- for(let k=0;k<3;k++){line(504+k*5,410,507+k*5,417,'#a86b3b',2);}
- ellipse(485,405,2,3,'#35452d');ellipse(495,405,2,3,'#35452d');ellipse(490,411,2,1.5,'#965b52');
- for(let k=0;k<3;k++){line(485,411+k,473,408+k*3,'#f9e8cc',.7);line(495,411+k,507,408+k*3,'#f9e8cc',.7);}
- ctx.restore();
-}
-
-function drawBaby(){
- const p=plants[targetIndex],moving=p&&Math.hypot(p.x-cat.x,p.y+40-cat.y)>9;
- const t=moving?Math.sin(Date.now()/130)*5:0;
- ellipse(cat.x,cat.y+4,36,9,'#59432b45');
- ctx.save();ctx.translate(cat.x,cat.y);
- if(p&&p.x>cat.x)ctx.scale(-1,1);
- const skin=ctx.createLinearGradient(0,-45,0,8);skin.addColorStop(0,'#ffe4c9');skin.addColorStop(.55,'#eeb68e');skin.addColorStop(1,'#b97e61');
- const cloth=ctx.createLinearGradient(0,-32,0,8);cloth.addColorStop(0,'#b7dce8');cloth.addColorStop(1,'#528ba8');
- ctx.lineCap='round';
- line(18,-12,29+t,0,'#528ba8',13);ellipse(34+t,1,9,5,skin);
- ellipse(9,-22,25,15,cloth);
- line(16,-12,9-t,2,'#83b5ce',14);ellipse(15-t,4,9,5,skin);
- line(-12,-21,-22+t,0,skin,9);ellipse(-25+t,2,8,4,skin);
- ellipse(-23,-37,19,21,skin);ellipse(-7,-34,5,7,skin);
- ctx.beginPath();ctx.ellipse(-23,-45,18,13,-.15,Math.PI,Math.PI*2);ctx.fillStyle='#77503a';ctx.fill();
- for(let k=0;k<5;k++)line(-36+k*5,-48,-32+k*5,-55,'#a67954',1);
- ellipse(-34,-36,2.4,3.1,'#43352e');ellipse(-24,-35,2.4,3.1,'#43352e');ellipse(-35,-28,5,3,'#d9907e88');ellipse(-30,-29,3,2,'#dba17e');
- ctx.beginPath();ctx.arc(-30,-25,4,.2,2.8);ctx.strokeStyle='#9d6359';ctx.lineWidth=1;ctx.stroke();
- ctx.restore();ctx.lineCap='butt';
-}
-const realisticPlants=new Image();
-realisticPlants.src='./plants.png';
-function drawPlant(p,i){
- if(p.safe){ctx.save();ctx.translate(p.x,p.y);ctx.scale(.49,.49);ctx.translate(-p.x,-p.y);drawPlant({...p,safe:false},i);ctx.restore();return;}
- if(p.type>=5){drawNewPlant(p);text(p.name,p.x,p.y+55,12,"#3b4334");if(p.care)text("✓",p.x,p.y-100,18,"#397846");return;}
- ctx.save();ctx.translate(p.x,p.y);
- if(realisticPlants.complete && realisticPlants.naturalWidth>0){
- const bounds=[[0,.207],[.207,.414],[.414,.574],[.574,.782],[.782,1]];
- const [l,r]=bounds[p.type]||bounds[0];
- const sw=(r-l)*realisticPlants.naturalWidth,sh=realisticPlants.naturalHeight*.92;
- const h=208,w=h*sw/sh;
- ellipse(4,25,34,9,'#49311e40');
- ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
- ctx.drawImage(realisticPlants,l*realisticPlants.naturalWidth,realisticPlants.naturalHeight*.04,sw,sh,-w/2,30-h,w,h);
- }else{
- const grad=(x,y,x2,y2,stops)=>{const g=ctx.createLinearGradient(x,y,x2,y2);stops.forEach(([a,b])=>g.addColorStop(a,b));return g;};
- const shadow=ctx.createRadialGradient(5,24,2,5,24,39);shadow.addColorStop(0,'#49311e70');shadow.addColorStop(1,'#49311e00');ellipse(5,24,39,13,shadow);
- ctx.beginPath();ctx.moveTo(-25,-5);ctx.lineTo(-19,24);ctx.quadraticCurveTo(0,33,19,24);ctx.lineTo(25,-5);ctx.closePath();
- ctx.fillStyle=grad(-25,0,25,0,p.safe?[[0,'#345f5d'],[.35,'#a0c9bd'],[1,'#426d68']]:[[0,'#8d492f'],[.28,'#d99b70'],[.55,'#bd7751'],[1,'#80432d']]);ctx.fill();
- ctx.save();ctx.clip();for(let n=0;n<240;n++){let x=Math.sin(n*12.9898)*25,y=-5+(n*.6180339%1)*34;ctx.fillStyle=n%2?'#fff1d019':'#51271324';ctx.fillRect(x,y,.8,.8);}ctx.restore();
- ellipse(0,-5,26,9,p.safe?'#8eb7ac':'#dca17a');ellipse(0,-5,22,6,'#493a2c');
- for(let k=0;k<24;k++){const a=k*2.399;const r=Math.sqrt((k+.5)/24);ellipse(Math.cos(a)*20*r,-5+Math.sin(a)*5*r,1.1,.65,k%2?'#967658':'#2e291f');}
- function broad(x,y,a,h,w,kind,j){
-  ctx.save();ctx.translate(x,y);ctx.rotate(a);
-  const leaf=new Path2D();leaf.moveTo(0,0);leaf.bezierCurveTo(-w*.8,-h*.12,-w*1.15,-h*.66,0,-h);leaf.bezierCurveTo(w*1.15,-h*.66,w*.8,-h*.12,0,0);
-  ctx.fillStyle=grad(-w,0,w,-h,[[0,'#164c32'],[.42,j%2?'#528b48':'#397c42'],[.7,'#78a75a'],[1,'#255d39']]);
-  if(kind===3){
-   for(let k=0;k<4;k++){let yy=-h*(.25+k*.15);let ww=w*(.78-k*.07);leaf.moveTo(-ww,yy);leaf.quadraticCurveTo(-w*.18,yy-4,-ww,yy-9);leaf.closePath();leaf.moveTo(ww,yy-3);leaf.quadraticCurveTo(w*.18,yy-7,ww,yy-12);leaf.closePath();}
-   for(let k=0;k<3;k++){let yy=-h*(.35+k*.15);leaf.ellipse(k%2?5:-5,yy,2.6,5,.35,0,Math.PI*2);}
-   ctx.fill(leaf,'evenodd');ctx.save();ctx.clip(leaf,'evenodd');
-  }else{ctx.fill(leaf);ctx.save();ctx.clip(leaf);
-   ctx.beginPath();ctx.moveTo(0,-3);for(let k=0;k<7;k++){let yy=-h*(.12+k*.115);ctx.lineTo(-w*(.22+(k%3)*.09),yy);ctx.lineTo(-w*.12,yy-5);}ctx.lineTo(0,-h+4);for(let k=6;k>=0;k--){let yy=-h*(.12+k*.115);ctx.lineTo(w*(.28+(k%2)*.13),yy);ctx.lineTo(w*.12,yy+4);}ctx.closePath();ctx.fillStyle='#c7d99b';ctx.fill();}
-  for(let n=0;n<180;n++){const xx=Math.sin(n*78.233+j*19)*w,yy=-h*((n*.6180339)%1);ctx.fillStyle=n%3?'#e1efb415':'#092d241c';ctx.fillRect(xx,yy,.65,1.2);}
-  const shine=ctx.createLinearGradient(-w,0,w,0);shine.addColorStop(0,'#ffffff00');shine.addColorStop(.35,'#fffbd52a');shine.addColorStop(.52,'#ffffff00');shine.addColorStop(1,'#08291f33');ctx.fillStyle=shine;ctx.fillRect(-w,-h,w*2,h);
-  line(0,0,0,-h+3,'#b1c98b',1);
-  for(let k=1;k<7;k++){let yy=-h*k/8;line(0,yy,-w*.85,yy-h*.12,'#b9d39a66',.65);line(0,yy,w*.85,yy-h*.12,'#b9d39a66',.65);}
-  ctx.restore();ctx.restore();
+// Compact dependency-free WebGL engine. All plants, furniture and characters are actual 3D meshes.
+const $=id=>document.getElementById(id), clamp=(v,l,h)=>Math.max(l,Math.min(h,v)), TAU=Math.PI*2;
+const V={sub:(a,b)=>a.map((v,i)=>v-b[i]),dot:(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0),cross:(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],norm:a=>{const l=Math.hypot(...a)||1;return a.map(x=>x/l)}};
+const M={i:()=>[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1],mul:(a,b)=>{let c=new Array(16).fill(0);for(let j=0;j<4;j++)for(let i=0;i<4;i++)for(let k=0;k<4;k++)c[j*4+i]+=a[k*4+i]*b[j*4+k];return c},t:(x,y,z)=>[1,0,0,0,0,1,0,0,0,0,1,0,x,y,z,1],s:(x,y,z)=>[x,0,0,0,0,y,0,0,0,0,z,0,0,0,0,1],rx:a=>{let c=Math.cos(a),s=Math.sin(a);return[1,0,0,0,0,c,s,0,0,-s,c,0,0,0,0,1]},ry:a=>{let c=Math.cos(a),s=Math.sin(a);return[c,0,-s,0,0,1,0,0,s,0,c,0,0,0,0,1]},rz:a=>{let c=Math.cos(a),s=Math.sin(a);return[c,s,0,0,-s,c,0,0,0,0,1,0,0,0,0,1]},persp:(fov,asp,n,f)=>{let q=1/Math.tan(fov/2);return[q/asp,0,0,0,0,q,0,0,0,0,(f+n)/(n-f),-1,0,0,2*f*n/(n-f),0]},look:(e,c)=>{let z=V.norm(V.sub(e,c)),x=V.norm(V.cross([0,1,0],z)),y=V.cross(z,x);return[x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-V.dot(x,e),-V.dot(y,e),-V.dot(z,e),1]},point:(a,p)=>[0,1,2,3].map(i=>a[i]*p[0]+a[4+i]*p[1]+a[8+i]*p[2]+a[12+i])};
+const compose=(base,pos=[0,0,0],scale=[1,1,1],rot=[0,0,0])=>M.mul(M.mul(M.mul(M.mul(M.mul(base,M.t(...pos)),M.ry(rot[1])),M.rx(rot[0])),M.rz(rot[2])),M.s(...scale));
+const colorCache={};
+function rgb(h){if(colorCache[h])return colorCache[h];let hex=h.replace('#','');return colorCache[h]=[parseInt(hex.slice(0,2),16)/255,parseInt(hex.slice(2,4),16)/255,parseInt(hex.slice(4,6),16)/255]}
+class Renderer{
+ constructor(canvas){
+  this.canvas=canvas;const gl=this.gl=canvas.getContext('webgl',{alpha:true,antialias:true,preserveDrawingBuffer:false,premultipliedAlpha:false});if(!gl)throw Error('WebGL kullanılamıyor');
+  const vs='attribute vec3 aPos;attribute vec3 aNormal;attribute vec3 aTint;uniform mat4 uVP,uModel;uniform mat3 uNormal;varying vec3 vN,vP,vTint;void main(){vec4 p=uModel*vec4(aPos,1.);vP=p.xyz;vN=normalize(uNormal*aNormal);vTint=aTint;gl_Position=uVP*p;}';
+  const fs='precision mediump float;varying vec3 vN,vP,vTint;uniform vec3 uColor;uniform float uAlpha,uUnlit;void main(){vec3 n=normalize(vN);float d=max(dot(n,normalize(vec3(-.45,.88,.58))),0.);float fill=max(dot(n,normalize(vec3(.7,.3,-.5))),0.);float shade=.54+.43*d+.13*fill;shade=mix(shade,1.,uUnlit);vec3 c=uColor*vTint*shade;gl_FragColor=vec4(c,uAlpha);}';
+  function compile(type,src){let s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s}
+  let prog=this.prog=gl.createProgram();gl.attachShader(prog,compile(gl.VERTEX_SHADER,vs));gl.attachShader(prog,compile(gl.FRAGMENT_SHADER,fs));gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog));gl.useProgram(prog);
+  this.a=['aPos','aNormal','aTint'].map(s=>gl.getAttribLocation(prog,s));this.u=Object.fromEntries(['uVP','uModel','uNormal','uColor','uAlpha','uUnlit'].map(s=>[s,gl.getUniformLocation(prog,s)]));gl.enable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.clearColor(0,0,0,0);
+  this.meshes={};
  }
- if(p.type===0||p.type===3){
-  const specs=[[-25,-44,-.8,45,18],[23,-48,.85,49,19],[-12,-58,-.3,38,15],[9,-57,.25,42,17],[-30,-20,-1.05,44,18],[29,-24,1.02,48,20],[0,-28,-.12,55,21]];
-  specs.forEach(([x,y,a,h,w],j)=>{line(0,-5,x,y,'#416c39',2.5);broad(x,y,a,h,w,p.type,j);});
- }else if(p.type===2){
-  for(let j=0;j<9;j++){let a=(j-4)*.14,h=92-Math.abs(j-4)*10,w=5+j%3;ctx.save();ctx.rotate(a);ctx.beginPath();ctx.moveTo(-w,0);ctx.quadraticCurveTo(-w*1.5,-h*.6,0,-h);ctx.quadraticCurveTo(w*1.4,-h*.6,w,0);ctx.closePath();ctx.fillStyle=grad(-w,0,w,0,[[0,'#e2d17a'],[.15,'#47764b'],[.5,'#73965b'],[.85,'#2c6242'],[1,'#e2d17a']]);ctx.fill();ctx.save();ctx.clip();for(let k=10;k<h;k+=9){ctx.beginPath();ctx.moveTo(-w-2,-k);ctx.quadraticCurveTo(0,-k-5,w+2,-k+1);ctx.strokeStyle='#244e3977';ctx.lineWidth=3;ctx.stroke();}ctx.restore();ctx.restore();}
- }else if(p.type===1){
-  for(let j=0;j<15;j++){let side=j%2?1:-1,spread=15+(j%8)*5,h=43+(j%5)*9;ctx.save();ctx.scale(side,1);ctx.beginPath();ctx.moveTo(-2,-4);ctx.bezierCurveTo(-9,-h*.65,spread*.5,-h-12,spread,-h*.55);ctx.bezierCurveTo(spread*.48,-h,1,-h*.55,2,-4);ctx.fillStyle=grad(0,-h,spread,0,[[0,'#a1c66b'],[.5,'#538f42'],[1,'#28653d']]);ctx.fill();ctx.beginPath();ctx.moveTo(0,-4);ctx.bezierCurveTo(-4,-h*.65,spread*.5,-h-6,spread,-h*.55);ctx.strokeStyle='#e6e8b5';ctx.lineWidth=1.6;ctx.stroke();ctx.restore();}
- }else{
-  for(let j=0;j<11;j++){let side=j%2?1:-1,spread=13+(j%6)*6,h=48+(j%5)*8;ctx.save();ctx.scale(side,1);const pt=t=>({x:spread*t*t,y:-5-h*Math.sin(t*2.05)});ctx.beginPath();ctx.moveTo(0,-5);for(let k=1;k<=20;k++){let q=pt(k/20);ctx.lineTo(q.x,q.y);}ctx.strokeStyle='#729c4b';ctx.lineWidth=1.3;ctx.stroke();for(let k=2;k<19;k++){let t=k/20,q=pt(t),len=8*Math.sin(Math.PI*t)+2;for(let s of [-1,1]){ctx.save();ctx.translate(q.x,q.y);ctx.rotate(s*.8);ellipse(s*len*.45,-1,len*.65,2.1,k%2?'#6ba34d':'#387e43');ctx.restore();}}ctx.restore();}
+ mesh(name,verts){const gl=this.gl,buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(verts),gl.STATIC_DRAW);this.meshes[name]={buffer,count:verts.length/9,verts}}
+ begin(eye,center,fov){
+  const gl=this.gl,c=this.canvas,r=c.getBoundingClientRect(),ratio=Math.min(devicePixelRatio||1,1.6),w=Math.max(1,Math.round(r.width*ratio)),h=Math.max(1,Math.round(r.height*ratio));
+  if(c.width!==w||c.height!==h){c.width=w;c.height=h}this.w=w;this.h=h;gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);this.vp=M.mul(M.persp(fov,w/h,.1,80),M.look(eye,center));gl.uniformMatrix4fv(this.u.uVP,false,this.vp);this.bound=null;
  }
+ draw(name,m,c,alpha=1,unlit=0){
+  const gl=this.gl,obj=this.meshes[name];if(!obj)return;
+  if(this.bound!==obj){gl.bindBuffer(gl.ARRAY_BUFFER,obj.buffer);this.a.forEach((a,i)=>{gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,3,gl.FLOAT,false,36,i*12)});this.bound=obj}
+  const n=[];for(let i=0;i<3;i++){let x=m[i*4],y=m[i*4+1],z=m[i*4+2],s=x*x+y*y+z*z||1;n.push(x/s,y/s,z/s)}
+  gl.uniformMatrix4fv(this.u.uModel,false,m);gl.uniformMatrix3fv(this.u.uNormal,false,n);gl.uniform3fv(this.u.uColor,typeof c==='string'?rgb(c):c);gl.uniform1f(this.u.uAlpha,alpha);gl.uniform1f(this.u.uUnlit,unlit);if(alpha<1)gl.depthMask(false);gl.drawArrays(gl.TRIANGLES,0,obj.count);if(alpha<1)gl.depthMask(true);
  }
- if(selected===i){ctx.strokeStyle='#fff0a0';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(0,20,39,18,0,0,Math.PI*2);ctx.stroke();}
- rounded(-28,35,56,7,3,'#e9e3d4');rounded(-28,35,56*p.moist/100,7,3,'#55a9cf');
- ellipse(30,-65,11,11,p.known?(p.toxic?'#b65e43':'#528e52'):'#e7d8b4');text(p.known?(p.toxic?'!':'✓'):'?',30,-61,14,p.known?'white':'#534a35');text(p.name,0,58,12,'#3b4334');if(p.care)text('✓',0,-93,19,'#397846');ctx.restore();
+ project(x,y,z){let p=M.point(this.vp,[x,y,z]);return{x:(p[0]/p[3]+1)*50,y:(1-p[1]/p[3])*50,visible:p[3]>0}}
 }
-
-function drawPlayer(){
- let x=player.x,y=player.y;
- const g=(a,b,c,d,stops)=>{let v=ctx.createLinearGradient(a,b,c,d);stops.forEach(([p,s])=>v.addColorStop(p,s));return v;};
- ellipse(x+3,y+26,20,7,'#59432b55');
- let walk=Object.values(keys).some(Boolean)?Math.sin(Date.now()/90)*3:0;
- for(let [dx,dy] of [[-10,walk],[2,-walk]]){rounded(x+dx,y+12+dy,9,14,3,g(x+dx,y,x+dx+9,y,[[0,'#4c5954'],[1,'#263b35']]));rounded(x+dx-1,y+24+dy,11,5,2,'#513d2d');}
- rounded(x-12,y-10,24,30,7,g(x-12,y,x+12,y,[[0,'#234c39'],[.45,'#619371'],[1,'#315e46']]));
- for(let dx of [-15,9]){rounded(x+dx,y-7,6,12,3,'#4f805e');rounded(x+dx,y+3,6,10,3,'#e3b28b');}
- line(x,y-7,x,y+17,'#c3d0a6',1);rounded(x+3,y+1,6,6,1,'#416e50');
- ellipse(x,y-23,14,15,g(x-12,y-34,x+12,y-12,[[0,'#ffe0b8'],[1,'#c88e64']]));
- ellipse(x-13,y-22,3,5,'#dba77e');ellipse(x+13,y-22,3,5,'#dba77e');
- ellipse(x,y-32,15,9,g(x-14,y-40,x+14,y-24,[[0,'#8c6749'],[1,'#3c2a20']]));
- for(let k=0;k<5;k++)line(x-10+k*4,y-36,x-7+k*4,y-29,'#b08a5b55',1);
- ellipse(x-5,y-23,1.7,2,'#40352b');ellipse(x+5,y-23,1.7,2,'#40352b');line(x-2,y-16,x+2,y-16,'#a46e53',1);
+const white=[1,1,1];
+function vertex(v,n=undefined,c=white){return [...v,...(n||[0,1,0]),...c]}
+function tri(out,a,b,c,na,nb,nc,ca,cb,cc){let n=V.norm(V.cross(V.sub(b,a),V.sub(c,a)));out.push(...vertex(a,na||n,ca),...vertex(b,nb||n,cb),...vertex(c,nc||n,cc))}
+function sphereMesh(){let v=[],N=16,K=10;const p=(i,j)=>{let t=i*Math.PI/K,a=j*TAU/N;return[Math.sin(t)*Math.cos(a)*.5,Math.cos(t)*.5,Math.sin(t)*Math.sin(a)*.5]};for(let i=0;i<K;i++)for(let j=0;j<N;j++){let a=p(i,j),b=p(i+1,j),c=p(i+1,j+1),d=p(i,j+1);tri(v,a,b,c,V.norm(a),V.norm(b),V.norm(c));tri(v,a,c,d,V.norm(a),V.norm(c),V.norm(d))}return v}
+function boxMesh(round=.09){let v=[],N=round?6:1;for(let ax=0;ax<3;ax++)for(let s of [-1,1]){let u=(ax+1)%3,w=(ax+2)%3;const pt=(i,j)=>{let a=[0,0,0];a[ax]=s*.5;a[u]=i/N-.5;a[w]=j/N-.5;let inner=a.map(x=>clamp(x,-.5+round,.5-round)),n=V.norm(V.sub(a,inner));if(!round){n=[0,0,0];n[ax]=s}return [inner.map((x,i)=>x+n[i]*round),n]};for(let i=0;i<N;i++)for(let j=0;j<N;j++){let [a,na]=pt(i,j),[b,nb]=pt(i+1,j),[c,nc]=pt(i+1,j+1),[d,nd]=pt(i,j+1);tri(v,a,b,c,na,nb,nc);tri(v,a,c,d,na,nc,nd)}}return v}
+function cylMesh(top=.5,bottom=.5,segments=24){let v=[];for(let j=0;j<segments;j++){let u=j*TAU/segments,a=(j+1)*TAU/segments;let p=[Math.cos(u)*bottom,-.5,Math.sin(u)*bottom],q=[Math.cos(a)*bottom,-.5,Math.sin(a)*bottom],r=[Math.cos(a)*top,.5,Math.sin(a)*top],s=[Math.cos(u)*top,.5,Math.sin(u)*top],n=V.norm([Math.cos(u),bottom-top,Math.sin(u)]),m=V.norm([Math.cos(a),bottom-top,Math.sin(a)]);tri(v,p,q,r,n,m,m);tri(v,p,r,s,n,m,n);tri(v,[0,.5,0],r,s,[0,1,0],[0,1,0],[0,1,0]);tri(v,[0,-.5,0],p,q,[0,-1,0],[0,-1,0],[0,-1,0])}return v}
+function leafMesh(kind){
+ let out=[],rows=kind==='fern'?7:kind==='monstera'?20:14,cols=kind==='fern'?4:kind==='monstera'?12:8,heart=kind==='monstera'||kind==='pothos',narrow=['strap','snake','aloe'].includes(kind);
+ const point=(i,j)=>{let t=i/rows,z=j/cols*2-1,width=Math.pow(Math.sin(Math.PI*t),heart?.55:narrow?.55:.8)*(heart?(1.25-.68*t):kind==='strap'?(1-.65*t):1);let y=t;let curl=kind==='strap'?.66*Math.sin(t*Math.PI*.85):kind==='snake'?.11*t:kind==='aloe'?.31*t*t:.29*t*t;return[z*width*.5,y,curl+Math.abs(z)*Math.abs(z)*.095*Math.sin(t*Math.PI)]};
+ const tint=(i,j)=>{let t=i/rows,z=Math.abs(j/cols*2-1),wave=.5+.5*Math.sin(i*1.8+j*.9),vein=z<.10?.37:0,base=[.88+.12*wave,1,.9+.08*wave];if(kind==='dief'&&z<.56+.15*Math.sin(i*1.2)){return[1.55+vein,1.25+vein,.85]}if(kind==='strap'&&z<.25)return[1.8,1.35,.9];if(kind==='snake'){if(z>.8)return[1.8,1.42,.56];let strip=.78+.22*Math.sin(i*.8);return[strip,strip+.13,strip]}if(kind==='pothos'&&Math.sin(i*.7+j*1.8)>.65)return[1.4,1.4,.7];return base.map((v,k)=>v+vein*(k===0?1:.6));};
+ for(let i=0;i<rows;i++)for(let j=0;j<cols;j++){
+  if(kind==='monstera'&&i>3&&i<17&&((j<3||j>8)&&i%4<2||((j===3||j===8)&&i%5===0)))continue;
+  let a=point(i,j),b=point(i+1,j),c=point(i+1,j+1),d=point(i,j+1),n=[0,0,1],nn=[0,0,-1],ca=tint(i,j),cb=tint(i+1,j),cc=tint(i+1,j+1),cd=tint(i,j+1);tri(out,a,b,c,n,n,n,ca,cb,cc);tri(out,a,c,d,n,n,n,ca,cc,cd);tri(out,c,b,a,nn,nn,nn,cc,cb,ca);tri(out,d,c,a,nn,nn,nn,cd,cc,ca)
+ }return out
 }
-
-function move(dx,dy){
- if(!playing)return;
- player.x=Math.max(25,Math.min(775,player.x+dx));
- player.y=Math.max(125,Math.min(505,player.y+dy));
+let renderer=null,renderFailed=false;
+try{renderer=new Renderer($('room'));renderer.mesh('box',boxMesh(0));renderer.mesh('round',boxMesh());renderer.mesh('sphere',sphereMesh());renderer.mesh('cyl',cylMesh());renderer.mesh('pot',cylMesh(.5,.37));renderer.mesh('cone',cylMesh(.01,.5));for(let kind of ['dief','strap','snake','monstera','fern','broad','aloe','pothos'])renderer.mesh(kind,leafMesh(kind));}catch(e){console.warn(e);renderFailed=true}
+const I=M.i();
+function part(shape,parent,pos,scale,c,rot=[0,0,0],alpha=1,unlit=0){renderer.draw(shape,compose(parent,pos,scale,rot),c,alpha,unlit)}
+const box=(pos,s,c,rot=[0,0,0],parent=I)=>part('box',parent,pos,s,c,rot);
+const soft=(pos,s,c,rot=[0,0,0],parent=I)=>part('round',parent,pos,s,c,rot);
+const ball=(pos,s,c,parent=I,rot=[0,0,0])=>part('sphere',parent,pos,s,c,rot);
+const cyl=(pos,s,c,parent=I,rot=[0,0,0])=>part('cyl',parent,pos,s,c,rot);
+function rod(a,b,r,c,parent=I){
+ let d=V.sub(b,a),l=Math.hypot(...d),up=V.norm(d),right=V.norm(V.cross(Math.abs(up[2])>.97?[1,0,0]:[0,0,1],up)),front=V.cross(right,up),p=a.map((v,i)=>(v+b[i])*.5),m=[right[0]*r,right[1]*r,right[2]*r,0,up[0]*l,up[1]*l,up[2]*l,0,front[0]*r,front[1]*r,front[2]*r,0,...p,1];renderer.draw('cyl',M.mul(parent,m),c)
 }
-
-function inspect(){
- if(!playing)return;
- let best=-1,dist=110;
- plants.forEach((p,i)=>{
-  let d=Math.hypot(player.x-p.x,player.y-p.y);
-  if(d<dist){dist=d;best=i}
- });
- selected=best;
- update(best<0?"Bir bitkiye daha fazla yaklaş.":"Bitki inceleme başladı.");
+function shadow(x,z,r,ys=.025,alpha=.13){part('sphere',I,[x,ys,z],[r*2,.035,r*1.55],'#28322b',[0,0,0],alpha,1)}
+function roomModel(){
+ box([0,-.18,0],[13,.3,9.4],'#b5a991');
+ // Warm oak planks, thin staggered seams and grain.
+ const woods=['#c9ab83','#c3a37b','#d0b58e','#c5ab85','#caae89','#bfa47e'];
+ for(let r=0;r<11;r++)for(let j=0;j<5;j++){let x=-6.5+j*2.6+1.3,z=-4.65+(r+.5)*.845;box([x,-.018,z],[2.585,.065,.831],woods[(r*13+j*5)%woods.length]);if((r+j)%3===0)box([x,.022,z+.13],[2.27,.002,.008],'#ad916f')}
+ // rear wall, baseboard, split wall treatment
+ box([0,2.18,-4.75],[13,4.35,.2],'#d4dfd4');box([0,.5,-4.62],[13,1,.09],'#b7c7b7');box([0,1.02,-4.56],[13,.07,.12],'#dce4d9');box([0,.1,-4.56],[13,.19,.14],'#f5f1e8');
+ box([-6.56,1.28,-2.82],[.19,2.55,3.75],'#c5d0c1');box([-6.43,.12,-2.81],[.08,.19,3.75],'#f0eee4');
+ // Window and pane: warm daylight, distant tree silhouettes
+ box([-2.3,2.82,-4.59],[3.9,2.2,.12],'#f8f7ed');box([-2.3,2.82,-4.51],[3.58,1.88,.06],'#a9cbd1');
+ for(let i=0;i<7;i++)ball([-3.88+i*.53,2.02+Math.sin(i*1.3)*.12,-4.45],[.82,.72,.075],i%2?'#82b69d':'#95c1aa');
+ for(let x of [-4.16,-2.3,-.44])box([x,2.82,-4.38],[.10,2.13,.12],'#f8f8ef');
+ for(let y of [1.77,2.82,3.88])box([-2.3,y,-4.38],[3.83,.10,.12],'#f8f8ef');
+ box([-2.3,1.72,-4.32],[4.05,.12,.36],'#f7f4e7');
+ for(let s of [-1,1]){for(let i=0;i<5;i++)soft([-2.3+s*(2.1+i*.105),2.71,-4.23],[.19,2.48,.19],i%2?'#dedacf':'#ece7da');}
+ rod([-4.9,4.06,-4.18],[.3,4.06,-4.18],.065,'#8b7a5b');
+ // simple artwork on right rear wall
+ soft([1.25,2.95,-4.53],[1.15,1.55,.13],'#8c795d');box([1.25,2.95,-4.44],[1.01,1.41,.03],'#faf6ea');ball([1.25,3.13,-4.41],[.6,.6,.015],'#d9d8be');box([1.25,2.68,-4.39],[.55,.05,.025],'#acc7a8');
+ // furniture: upholstered sofa, separate cushions and wooden feet
+ const couch=M.t(-.9,0,-2.54);shadow(-.9,-2.45,2.0,.025,.12);
+ for(let x of [-1.65,1.65])for(let z of [-.58,.58])part('cyl',couch,[x,.16,z],[.14,.30,.14],'#6d5744');
+ soft([0,.42,0],[3.9,.48,1.5],'#456c60',[0,0,0],couch);soft([0,1.07,-.65],[3.9,1.12,.52],'#6d9480',[-.09,0,0],couch);
+ for(let x of [-1.18,0,1.18]){soft([x,.75,.15],[1.13,.28,1.14],'#94b4a0',[0,0,0],couch);soft([x,1.15,-.37],[1.12,.76,.38],'#83a791',[-.10,0,0],couch)}
+ for(let x of [-1.82,1.82])soft([x,.85,.04],[.4,.75,1.35],'#719985',[0,0,0],couch);
+ soft([-1.37,1.27,.10],[.59,.58,.20],'#dfb880',[.04,.1,-.16],couch);soft([1.36,1.27,.10],[.57,.59,.21],'#eee3c9',[0,-.1,.17],couch);
+ // woven rug and round coffee table
+ soft([-.65,.035,.54],[5.2,.045,3.2],'#e5e0cf');for(let z of [-.89,1.97])box([-.65,.065,z],[4.89,.005,.055],'#c2c4ad');
+ for(let i=0;i<13;i++)box([-2.9+i*.37,.066,.54],[.013,.005,2.75],'#d8d9c8');
+ for(let x of [-.65,.65])for(let z of [-.38,.38])rod([-.7+x*.72,.07,.07+z*.7],[-.7+x,.63,.07+z],.11,'#7b624c');
+ part('cyl',I,[-.7,.65,.07],[1.7,.12,1.25],'#856a4e');part('cyl',I,[-.7,.75,.07],[1.74,.09,1.3],'#c5a173');
+ box([-.55,.818,.01],[.52,.045,.32],'#e0dbc6',[0,.17,0]);box([-.57,.856,.01],[.49,.045,.30],'#799787',[0,-.12,0]);
+ // high, protected shelf, three individual positions—front is unobstructed
+ const sx=4.22,sz=-3.47;soft([sx,1.1,sz],[4.13,1.98,1.36],'#9a7958');soft([sx,.49,sz+.715],[4.02,.65,.06],'#ba9b75');
+ for(let x of [sx-1,sx+1]){box([x,.48,sz+.77],[.018,.58,.013],'#86694c');soft([x-.18,.49,sz+.79],[.15,.05,.055],'#544f43')}
+ box([sx,2.08,sz],[4.25,.12,1.5],'#e4d5bd');box([sx,2.19,sz-.64],[4.15,.31,.08],'#ad3435');box([sx,2.16,sz+.64],[4.15,.075,.085],'#c05451');
+ for(let i=0;i<3;i++){soft([safePositions[i].x,2.155,sz],[1.23,.045,1.21],'#f0e5d1')}
+ for(let i=0;i<4;i++)box([sx-2.05+i*1.365,2.22,sz],[.055,.14,1.29],'#bd8f76');
+ // side cabinet and floor lamp
+ soft([-5.42,.56,-2.36],[1.25,1.05,1.12],'#bdac8d');soft([-5.42,1.12,-2.36],[1.39,.13,1.23],'#dbc9a6');
+ cyl([-5.37,.075,1.1],[.69,.12,.69],'#5b6756');rod([-5.37,.1,1.1],[-5.37,2.52,1.1],.06,'#5e6a58');part('pot',I,[-5.37,2.48,1.1],[.7,.58,.7],'#e3d9b4',[0,0,Math.PI]);ball([-5.37,2.25,1.1],[.28,.10,.28],'#faf0cc');
 }
-
-function update(message=""){
- if(stage===2){stageTwoPanel(message);return;}
- let done=plants.filter(p=>p.known&&p.care&&(!p.toxic||p.safe)).length;
- document.getElementById("xp").textContent=score+" XP";
- document.getElementById("progress").textContent=done+"/5";
- document.getElementById("level").textContent=stage;
- document.getElementById("message").textContent=message;
- let box=document.getElementById("details");
- let p=plants[selected];
-
- if(!p){
-  box.innerHTML="<p>Bir bitkiye yaklaş veya üzerine tıkla. Zehir riskini belirle ve bakımını tamamla.</p>";
- }else{
-  box.innerHTML=`
-   <h2>${p.name}</h2>
-   <small>${p.latin}</small>
-   <p>Toprak nemi: ${p.moist}%</p>
-   <div class="bar"><div class="fill" style="width:${p.moist}%"></div></div>
-   ${!p.known?`
-    <p>Bu bitki kedi ve köpekler için toksik mi?</p>
-    <button class="danger" onclick="guess(true)">⚠ Zehirli</button>
-    <button onclick="guess(false)">Zehirli değil</button>
-   `:`
-    <p>${p.toxic?"⚠ Riskli bitki":"✓ Genel olarak toksik değil"}</p>
-    <p>${p.info}</p>
-    ${p.toxic&&!p.safe?'<button class="gold" onclick="protect()">Güvenli alana taşı</button>':""}
-    ${p.safe?"<p>✓ Güvenlik görevi tamamlandı.</p>":""}
-    ${!p.care?`
-     <p>Oyundaki hedef nem: %${p.target}</p>
-     <button onclick="water()">💧 Sula</button>
-     <button onclick="skipWater()">Sulama gerekmiyor</button>
-    `:"<p>✓ Bakım tamamlandı.</p>"}
-   `}
-  `;
- }
- if(done===5){
-  document.getElementById("details").innerHTML="<h2>Seviye 1 tamamlandı!</h2><button class=\"gold\" onclick=\"newStage(2)\">Seviye 2’ye geç →</button>";
-  document.getElementById("message").textContent="5/5 görev tamamlandı!";
- }
+const pos1=[[-5.34,-3.67,.0],[-2.93,-.93,.0],[-4.55,3.2,.0],[4.8,3.05,.0],[2.35,-.42,.0]];
+const pos2=[[-5.34,-3.67,.0],[-3.04,-1.01,.0],[-4.55,3.2,.0],[4.8,3.05,.0],[2.35,-.42,.0]];
+const safePositions=[{x:2.85,z:-3.44,y:2.17},{x:4.22,z:-3.44,y:2.17},{x:5.59,z:-3.44,y:2.17}];
+function plantAt(p,t){if(!p.transfer)return p.pos;let f=clamp((t-p.transfer.start)/650,0,1),e=f*f*(3-2*f),a=p.transfer.from,b=p.pos;if(f===1)p.transfer=null;return{x:a.x+(b.x-a.x)*e,y:a.y+(b.y-a.y)*e+Math.sin(Math.PI*f)*.95,z:a.z+(b.z-a.z)*e,scale:a.scale+(b.scale-a.scale)*e}}
+const plantSpecs=[
+ ['#8eae76','#3a773f','#eee4ce','dief'],['#66a754','#438446','#ddd3bd','strap'],['#7a9e68','#387446','#bfa58a','snake'],['#528d54','#2f6b44','#8ba38b','monstera'],['#75ab4c','#4a8b45','#c9b99b','fern'],
+ ['#43894a','#2e6d3f','#bdc6b3','broad'],['#4e8a54','#3d7846','#e4dbc8','broad'],['#80aa80','#638c71','#c6a282','aloe'],['#5e8c58','#3f6e3c','#b7b2ce','broad'],['#78a54d','#397b46','#d4c0a1','pothos']
+];
+function flower(parent,at,size,color,t,phase=0){
+ let base=compose(parent,at,[size,size,size],[.35*Math.sin(t+phase),phase,.2]);for(let k=0;k<5;k++){let a=k*TAU/5;ball([Math.cos(a)*.24,Math.sin(a)*.24,0],[.39,.44,.11],color,base,[0,0,a+Math.PI/2])}ball([0,0,.07],[.22,.22,.15],'#e5c860',base);ball([0,.02,.13],[.13,.13,.09],'#b16370',base)
 }
-
-function guess(value){
- let p=plants[selected];
- if(!p||p.known)return;
- if(value===p.toxic){
-  p.known=true;
-  score+=20;
-  update("Doğru tespit! +20 XP");
- }else{
-  update("Yanlış cevap. Tekrar düşün ve dene.");
- }
+function plantModel(p,pos,t,highlight=false){
+ let type=p.type,[lit,deep,potColor,kind]=plantSpecs[type],s=pos.scale??1;let root=compose(I,[pos.x,pos.y,pos.z],[s,s,s]);let damp=(p.moist??40)>45?'#554133':'#80624a';
+ if(highlight){part('cyl',root,[0,.035,0],[1.08,.04,1.08],p.toxic&&p.known?'#c75548':'#75b98b');part('cyl',root,[0,.058,0],[.93,.026,.93],'#d8e2ca')}
+ part('pot',root,[0,.26,0],[.65,.49,.65],potColor);cyl([0,.51,0],[.69,.105,.69],potColor,root);cyl([0,.569,0],[.60,.025,.60],damp,root);
+ for(let k=0;k<8;k++){let a=k*2.399,r=.11+.10*(k%3)/2;ball([Math.cos(a)*r,.59,Math.sin(a)*r],[.065,.025,.05],k%2?'#a28b6c':'#4a3a2f',root)}
+ let sway=.055*Math.sin(t*1.5+type*.75);
+ const leaf=(mesh,x,y,z,w,h,depth,ang,tilt,roll,col,phase)=>{let wind=.06*Math.sin(t*1.7+phase*1.3+type);part(mesh,root,[x,y,z],[w,h,depth],[...rgb(col)],[tilt+wind,ang+sway,roll+wind*.6])};
+ const radial=(i,n,r,h,w,tilt,mesh=kind)=>{let a=i*TAU/n+type*.21,tip=[Math.sin(a)*r,h,Math.cos(a)*r];rod([0,.565,0],tip,.035,deep,root);leaf(mesh,...tip,w,.66+(i%3)*.12,.7,a,tilt,0,i%2?lit:deep,i)}
+ if(type===0){for(let i=0;i<8;i++)radial(i,8,.16+(i%3)*.12,.76+(i%3)*.24,.58+(i%2)*.09,.68+(i%3)*.15,'dief')}
+ if(type===1){for(let i=0;i<17;i++){let a=i*2.399;leaf('strap',Math.sin(a)*.075,.57,Math.cos(a)*.075,.24,1.04+(i%5)*.10,1.35,a,.62+(i%4)*.25,0,i%2?lit:deep,i)}}
+ if(type===2){for(let i=0;i<11;i++){let a=i*2.399,r=.05+(i%4)*.05;leaf('snake',Math.sin(a)*r,.57,Math.cos(a)*r,.26+(i%3)*.03,1.05+(i%5)*.20,.40,a,.10+(i%3)*.13,0,i%2?lit:deep,i)}}
+ if(type===3){for(let i=0;i<8;i++)radial(i,8,.22+(i%3)*.16,.76+(i%3)*.23,.82+(i%2)*.12,.74+(i%3)*.18,'monstera')}
+ if(type===4){for(let i=0;i<9;i++){let a=i*TAU/9,arc=compose(root,[0,.57,0],[1,1,1],[0,a+sway,0]);let prev=[0,0,0];for(let j=1;j<9;j++){let f=j/9,p2=[0,.97*Math.sin(f*2.2),f*.88];rod(prev,p2,.021,deep,arc);for(let sign of [-1,1]){let len=(.24+.11*Math.sin(Math.PI*f))*(1-.55*f);part('fern',arc,p2,[.095,len,.32],j%2?lit:deep,[.93+.05*Math.sin(t+i),sign*.5,-sign*.94])}prev=p2}}}
+ if(type===5){for(let i=0;i<9;i++)radial(i,9,.10+(i%3)*.15,.69+(i%3)*.16,.46,.55+(i%3)*.14,'broad');for(let i=0;i<3;i++){let a=i*2.1,at=[Math.sin(a)*.27,1.69+i*.09,Math.cos(a)*.27];rod([0,.56,0],at,.035,deep,root);let f=compose(root,at,[1,1,1],[.25,a,.20]);part('broad',f,[0,-.04,0],[.48,.54,.62],'#fff4da',[.2,0,0]);part('cyl',f,[0,.19,.07],[.09,.38,.09],'#e1c77d',[.16,0,0])}}
+ if(type===6){for(let i=0;i<7;i++){let a=i*2.399;leaf('broad',Math.sin(a)*.06,.57,Math.cos(a)*.06,.43,.68,.65,a,1.02+(i%2)*.2,0,i%2?lit:deep,i)}for(let side of [-1,1]){let prev=[0,.57,0];for(let j=0;j<4;j++){let at=[side*(.14+j*.14),1.07+j*.23,.03+j*.04];rod(prev,at,.035,'#658447',root);flower(root,at,.52,j%2?'#d9a2c9':'#f4cee7',t,j*1.1+side*.4);prev=at}}}
+ if(type===7){for(let i=0;i<13;i++){let a=i*2.399;leaf('aloe',Math.sin(a)*.09,.56,Math.cos(a)*.09,.29,.94+(i%4)*.11,.82,a,.35+(i%4)*.26,0,i%2?lit:deep,i)}}
+ if(type===8){for(let i=0;i<11;i++){let a=i*2.399;leaf('broad',Math.sin(a)*.06,.57,Math.cos(a)*.06,.43,.55,.64,a,1.05+(i%3)*.12,0,i%2?lit:deep,i)}for(let i=0;i<7;i++){let a=i*2.399,at=[Math.sin(a)*.28,.98+(i%3)*.10,Math.cos(a)*.28];rod([0,.57,0],at,.035,deep,root);flower(root,at,.35,i%2?'#9467c9':'#7451ae',t,i)}}
+ if(type===9){for(let i=0;i<10;i++)radial(i,10,.14+(i%3)*.16,.69+(i%3)*.23,.47,.72+(i%3)*.16,'pothos');for(let j=0;j<3;j++){let a=j*2.1,prev=[0,.59,0];for(let k=0;k<4;k++){let r=.28+k*.15,at=[Math.sin(a)*r,.75-k*.14,Math.cos(a)*r];rod(prev,at,.024,deep,root);leaf('pothos',...at,.32,.42,.6,a,1.3+k*.13,.3,k%2?lit:deep,k+j*3);prev=at}}}
 }
-
-function protect(){
- let p=plants[selected];
- if(!p||!p.known||!p.toxic||p.safe)return;
- p.safe=true;
- let count=plants.filter(q=>q.safe).length;
- p.x=575+(count-1)*86;
- p.y=155;
- score+=15;
- update("Güvenlik görevi tamamlandı! +15 XP");
+function humanModel(x,z,yaw,t,walking,pouring){
+ let m=compose(I,[x,0,z],[1,1,1],[0,yaw,0]),w=walking?Math.sin(t*10)*.22:0,bob=walking?Math.abs(Math.sin(t*10))*.045:0;
+ shadow(x,z,.47,.045,.17);m=M.mul(m,M.t(0,bob,0));
+ // Articulated boots, trousers, jacket, hands, face, hair and backpack.
+ for(let side of [-1,1]){let x0=side*.13,delta=side*w;let hip=[x0,.93,0],knee=[x0,.52,delta*.45],foot=[x0,.13,-delta];rod(hip,knee,.22,'#354b48',m);rod(knee,foot,.18,'#415954',m);soft([x0,.12,.09-delta],[.25,.22,.39],'#55483a',[0,0,0],m)}
+ soft([0,.92,0],[.56,.30,.37],'#354b48',[0,0,0],m);soft([0,1.26,0],[.68,.62,.42],'#2d6951',[0,0,0],m);soft([0,1.47,.018],[.58,.14,.43],'#39775b',[0,0,0],m);box([0,1.13,.218],[.036,.37,.012],'#a4b49b',[0,0,0],m);soft([.17,1.36,.225],[.19,.13,.035],'#80a78b',[0,0,0],m);
+ soft([0,1.25,-.30],[.50,.62,.25],'#a99063',[0,0,0],m);for(let side of [-1,1])rod([side*.19,1.49,-.13],[side*.18,1.05,.20],.055,'#9b8b62',m);
+ cyl([0,1.64,0],[.22,.18,.22],'#dcb08c',m);
+ for(let side of [-1,1]){let shoulder=[side*.36,1.46,0],elbow=[side*.45,1.18,side*w*.5],hand=[side*.43,.91,side*w];if(pouring&&side===1){elbow=[.47,1.30,.29];hand=[.40,1.33,.63]}rod(shoulder,elbow,.20,'#3f7d61',m);rod(elbow,hand,.14,'#d9a27d',m);ball(hand,[.18,.19,.17],'#e6b48e',m)}
+ ball([0,1.92,0],[.51,.56,.49],'#e2b38b',m);ball([-.25,1.91,0],[.10,.14,.10],'#d8a07e',m);ball([.25,1.91,0],[.10,.14,.10],'#d8a07e',m);ball([0,2.11,-.04],[.52,.27,.51],'#493629',m);ball([-.10,2.07,.12],[.35,.23,.30],'#5a4030',m,[0,0,-.20]);
+ for(let side of [-1,1]){ball([side*.105,1.94,.218],[.105,.065,.055],'#f4efdf',m);ball([side*.105,1.941,.243],[.047,.056,.025],'#384439',m);soft([side*.10,2.006,.223],[.126,.025,.018],'#624433',[0,0,side*.09],m)}
+ ball([0,1.89,.252],[.078,.102,.085],'#d29a76',m);soft([0,1.82,.225],[.12,.028,.027],'#965e54',[0,0,0],m);
 }
-
-function water(){
- let p=plants[selected];
- if(!p||!p.known||p.care)return;
- if(p.moist>=p.target){
-  update("Toprak zaten yeterince nemli!");
-  return;
- }
- for(let i=0;i<20;i++){
-  particles.push({
-   x:p.x+Math.random()*40-20,
-   y:p.y-90-Math.random()*35,
-   life:40+Math.random()*20
-  });
- }
- p.moist=Math.min(p.target,p.moist+15);
- if(p.moist>=p.target){
-  p.care=true;
-  score+=15;
-  update("Sulama tamamlandı! +15 XP");
- }else update("Nem seviyesini tekrar kontrol et.");
+function babyModel(t){const b=baby,move=b.moving?Math.sin(t*9)*.17:0,m=compose(I,[b.x,.04,b.z],[1,1,1],[0,b.yaw,0]);shadow(b.x,b.z,.56,.035,.16);
+ ball([0,.46,-.10],[.62,.57,.86],'#b6d4d4',m);ball([0,.43,-.32],[.61,.49,.42],'#88bab8',m);
+ for(let s of [-1,1]){let k=[s*.23,.18,-.30+s*move],f=[s*.28,.10,-.66+s*move];rod([s*.25,.40,-.20],k,.24,'#9ac8c4',m);rod(k,f,.19,'#add1d0',m);ball(f,[.23,.15,.25],'#f2dfcd',m);let e=[s*.27,.29,.22],h=[s*.32,.10,.53-s*move];rod([s*.28,.57,.10],e,.16,'#a4c9c4',m);rod(e,h,.13,'#e4ad8c',m);ball(h,[.18,.13,.20],'#e8b797',m)}
+ ball([0,.67,.39],[.57,.61,.57],'#edba93',m);for(let s of [-1,1]){ball([s*.28,.68,.39],[.10,.14,.10],'#da9d7e',m);ball([s*.11,.70,.64],[.11,.08,.05],'#faf2e6',m);ball([s*.11,.70,.674],[.048,.06,.025],'#4c5750',m);ball([s*.19,.62,.61],[.09,.06,.04],'#e79f8d',m)}
+ ball([0,.91,.34],[.56,.22,.55],'#79543d',m);ball([-.07,.99,.40],[.31,.17,.29],'#895d43',m,[0,0,-.28]);ball([0,.63,.68],[.08,.085,.08],'#d79e7b',m);ball([0,.56,.65],[.11,.038,.035],'#aa6e62',m)
 }
-
-function skipWater(){
- let p=plants[selected];
- if(!p||!p.known||p.care)return;
- if(p.moist>=p.target){
-  p.care=true;
-  score+=15;
-  update("Doğru bakım kararı! +15 XP");
- }else update("Toprak kuru. Sulama gerekiyor.");
+function catModel(t){let m=compose(I,[-.8,.02,2.95],[1,1,1],[0,-.8,0]);shadow(-.8,2.95,.45,.045,.12);ball([0,.31,-.14],[.40,.49,.77],'#ce995b',m);for(let s of [-1,1])for(let z of [-.34,.15]){rod([s*.12,.28,z],[s*.15,.08,z],.14,'#c18a4e',m);ball([s*.15,.06,z+.035],[.17,.11,.22],'#d9ab75',m)}ball([0,.52,.28],[.46,.44,.43],'#ddb17a',m);
+ for(let s of [-1,1]){part('cone',m,[s*.14,.78,.26],[.23,.26,.22],'#bd874d',[0,0,s*-.15]);ball([s*.095,.55,.465],[.085,.075,.04],'#718d50',m);ball([s*.095,.55,.49],[.027,.061,.02],'#2c3a29',m)}
+ ball([0,.47,.48],[.09,.055,.05],'#b37b72',m);let prev=[0,.36,-.51];for(let i=1;i<=6;i++){let a=i/6,p=[.20*Math.sin(a*2+t*.8),.35+a*.52,-.50-a*.42];rod(prev,p,.11-i*.007,'#b98045',m);prev=p}
 }
-
-canvas.addEventListener("click",e=>{
- let r=canvas.getBoundingClientRect();
- let x=(e.clientX-r.left)*800/r.width;
- let y=(e.clientY-r.top)*540/r.height;
- let i=plants.findIndex(p=>Math.abs(x-p.x)<45&&y>p.y-100&&y<p.y+65);
- if(i>=0){
-  if(stage===2){update();return;}
-  selected=i;
-  player.x=plants[i].x<400?plants[i].x+55:plants[i].x-55;
-  player.y=Math.max(130,plants[i].y+35);
-  update("Bitki inceleme başladı.");
- }
-});
-
-document.addEventListener("keydown",e=>{
- if(!playing)return;
- let k=e.key.toLowerCase();
- if(["arrowup","arrowdown","arrowleft","arrowright","w","a","s","d","e"].includes(k)){
-  e.preventDefault();
-  keys[k]=true;
-  if(k==="e"&&!e.repeat)inspect();
- }
-});
-document.addEventListener("keyup",e=>keys[e.key.toLowerCase()]=false);
-window.addEventListener("blur",()=>Object.keys(keys).forEach(k=>delete keys[k]));
-
-function loop(){
- if(playing){
-  if(keys.arrowleft||keys.a)move(-3,0);
-  if(keys.arrowright||keys.d)move(3,0);
-  if(keys.arrowup||keys.w)move(0,-3);
-  if(keys.arrowdown||keys.s)move(0,3);
-  if(stage===2)catStep();
-  drawRoom();
-  plants.forEach(drawPlant);
-  drawPlayer();
-  particles.forEach(p=>{
-   ellipse(p.x,p.y,3,6,"#55bce8");
-   p.y+=3;
-   p.life--;
-  });
-  particles=particles.filter(p=>p.life>0);
- }
- requestAnimationFrame(loop);
+function wateringModel(p,t){let at=plantAt(p,t*1000),s=at.scale||1,x=at.x+.43*s,y=at.y+1.15*s,z=at.z+.24*s;let m=compose(I,[x,y,z],[s,s,s],[0,-.6,-.58]);ball([0,0,0],[.57,.42,.48],'#78aabd',m);cyl([0,.16,0],[.26,.12,.26],'#b6d4da',m);rod([-.22,.05,0],[-.60,.20,0],.11,'#80b4c7',m);ball([-.62,.20,0],[.14,.12,.16],'#b7d4d9',m);rod([.20,.07,0],[.38,.20,0],.08,'#477e91',m);rod([.38,.20,0],[.36,-.13,0],.08,'#477e91',m);rod([.36,-.13,0],[.19,-.15,0],.08,'#477e91',m);
+ for(let i=0;i<14;i++){let f=(t*2.7+i*.12)%1;ball([at.x+(1-f)*.10*s+Math.sin(i*2)*.12*s,at.y+(.59+(1-f)*.85)*s,at.z+Math.cos(i)*.13*s],[.045*s,.095*s,.045*s],'#75cbe3')}
 }
-loop();
+// Game state and learning flow.
+let stage=1,plants=[],score=0,selected=-1,playing=false,view='menu',helpReturn='menu',targetIndex=-1,quiz=[],qi=0,quizScore=0,answers=[],locked=false;
+let player={x:.9,z:3.8,yaw:Math.PI*.92,goal:null,moving:false};
+let baby={x:0,z:3.6,yaw:Math.PI,moving:false},watering=null,dose=100,modalOpen=false,transferring=false,modalCallback=null,lastTime=0;
+const keys={},motionReduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const posData=n=>n===1?pos1:pos2;
+function initPlants(n){return (n===1?data:data2).map((p,i)=>({...p,index:i,known:false,safe:false,care:false,ack:false,used:0,pos:{x:posData(n)[i][0],z:posData(n)[i][1],y:0,scale:1}}))}
+function stageNav(){document.querySelectorAll('.stage-chip').forEach(el=>{let n=Number(el.dataset.level);el.classList.toggle('active',n===stage);el.classList.toggle('done',n<stage)})}
+function show(id){if(watering)stopPour();document.querySelectorAll('main>section').forEach(s=>s.classList.toggle('hidden',s.id!==id));view=id;playing=id==='game';$('stageNav').classList.toggle('hidden',!['game','quiz','win'].includes(id));$('menuButton').classList.toggle('hidden',id==='menu');if(id==='menu')$('menuArt').prepend($('room'));else if(id==='game')$('scene').prepend($('room'));else if(id==='quiz')$('quizVisual').prepend($('room'));else if(!['help'].includes(id))$('room').style.display='block';if(id==='game'||id==='quiz'||id==='menu')$('room').style.display='block';stageNav();Object.keys(keys).forEach(k=>delete keys[k]);window.scrollTo(0,0)}
+function goMenu(){if(modalOpen||transferring||watering)return;if((view==='game'||view==='quiz')&&score>0){openModal('Ana menüye dönülsün mü?','Mevcut görev ilerlemesi sıfırlanır.','Ana menüye dön','',()=>{stage=1;plants=initPlants(1);selected=-1;show('menu')},false,true);return}stage=1;plants=initPlants(1);selected=-1;show('menu')}
+function openHelp(){if(modalOpen||watering||transferring)return;helpReturn=view;show('help')}
+function closeHelp(){show(helpReturn||'menu')}
+function openGuide(){ $('guideList').innerHTML=allPlants.map(p=>'<article><h3>'+p.name+'</h3><small>'+p.latin+'</small><p><strong>'+(p.toxic?'Riskli':'Genel olarak toksik değil')+'</strong> · '+(p.type<5?'Kedi ve köpekler':'İnsanlar')+'</p><p>'+p.info+'</p></article>').join('');show('guide')}
+function start(){score=0;newStage(1)}
+function newStage(n){stage=n;plants=initPlants(n);selected=-1;targetIndex=n===2?0:-1;player={x:.85,z:3.60,yaw:.45,goal:null,moving:false};baby={x:-.7,z:3.4,yaw:Math.PI,moving:false};dose=100;watering=null;modalOpen=false;transferring=false;closeModal();$('chapter').textContent='Seviye 0'+n;$('chapterTitle').textContent=n===1?'Bitki bakımı ve güvenlik':'Bebeği koru';$('chapterSub').textContent=n===1?'Salondaki 5 bitkiyi tanı, riskleri belirle ve bakımını tamamla.':'Bebek bitkilere yaklaşırken güvenli kararlar ver.';$('sceneTitle').textContent=n===1?'Salon · Bitki bakım alanı':'Salon · Bebek güvenliği';$('controls').classList.toggle('hidden',n===2);$('controlCaption').textContent=n===1?'WASD / yön tuşları veya bitkiye dokun':'Bebeği takip et ve doğru müdahaleyi seç.';$('panelTitle').textContent=n===1?'Bitki inceleme':'Güvenlik müdahalesi';show('game');makeLabels();update()}
+function complete(p){return stage===1?p.known&&p.care&&(!p.toxic||(p.safe&&p.ack)):p.care&&(!p.toxic||p.ack)}
+function motionLocked(){return !playing||modalOpen||transferring||!!watering}
+function walkable(x,z){if(x<-5.98||x>5.98||z<-4.10||z>4.16)return false;let areas=[[-.9,-2.54,2.17,.95],[-.7,.07,1.04,.81],[4.22,-3.47,2.27,.91],[-5.42,-2.36,.84,.76]];if(areas.some(([a,b,w,h])=>Math.abs(x-a)<w&&Math.abs(z-b)<h))return false;if(Math.hypot(x+5.37,z-1.1)<.48)return false;return !plants.some(p=>!p.safe&&Math.hypot(x-p.pos.x,z-p.pos.z)<.45)}
+function makePath(sx,sz,tx,tz,stand=.85){
+ const step=.32,nx=38,nz=26,co=(i,j)=>({x:-5.92+i*step,z:-4.0+j*step}),key=(i,j)=>i+j*nx;
+ let nodes=[];for(let j=0;j<nz;j++)for(let i=0;i<nx;i++){let p=co(i,j);if(walkable(p.x,p.z))nodes.push({i,j,p})}
+ let start=nodes.reduce((a,b)=>Math.hypot(b.p.x-sx,b.p.z-sz)<Math.hypot(a.p.x-sx,a.p.z-sz)?b:a,nodes[0]);if(!start)return [];
+ let goals=nodes.filter(n=>Math.hypot(n.p.x-tx,n.p.z-tz)<=stand+.38&&Math.hypot(n.p.x-tx,n.p.z-tz)>=stand-.25);if(!goals.length)goals=[nodes.reduce((a,b)=>Math.hypot(b.p.x-tx,b.p.z-tz)<Math.hypot(a.p.x-tx,a.p.z-tz)?b:a,nodes[0])];
+ let goalKeys=new Set(goals.map(n=>key(n.i,n.j))),startKey=key(start.i,start.j),open=[{...start,g:0,f:0,k:startKey}],g=new Map([[startKey,0]]),parent=new Map(),visited=new Set();
+ const heur=(i,j)=>Math.max(0,Math.hypot(co(i,j).x-tx,co(i,j).z-tz)-stand);
+ while(open.length){open.sort((a,b)=>b.f-a.f);let cur=open.pop();if(visited.has(cur.k))continue;visited.add(cur.k);if(goalKeys.has(cur.k)){let path=[];let k=cur.k;while(k!==startKey){path.push(co(k%nx,Math.floor(k/nx)));k=parent.get(k)}return path.reverse()}
+ for(let [di,dj] of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,1],[1,-1],[-1,-1]]){let i=cur.i+di,j=cur.j+dj;if(i<0||i>=nx||j<0||j>=nz)continue;let q=co(i,j);if(!walkable(q.x,q.z)||!walkable((q.x+cur.p.x)/2,(q.z+cur.p.z)/2))continue;let k=key(i,j),v=cur.g+step*Math.hypot(di,dj);if(v>=(g.get(k)??Infinity))continue;g.set(k,v);parent.set(k,cur.k);open.push({i,j,p:q,g:v,f:v+heur(i,j),k})}}
+ return []
+}
+function routeTo(entity,p,stand){let at=p.pos,tx=at.x,tz=at.z;if(p.safe){tz=-2.07;stand=.27}entity.path=makePath(entity.x,entity.z,tx,tz,stand);entity.goal=entity.path.shift()||null;entity.moving=!!entity.goal}
+function follow(entity,dt,speed){if(!entity.goal){entity.moving=false;return}let dx=entity.goal.x-entity.x,dz=entity.goal.z-entity.z,d=Math.hypot(dx,dz);if(d<.07){entity.goal=entity.path?.shift()||null;entity.moving=!!entity.goal;return}let v=Math.min(d,dt*speed);entity.x+=dx/d*v;entity.z+=dz/d*v;entity.yaw=Math.atan2(dx,dz);entity.moving=true}
+function selectPlant(i,fromScene=false){if(motionLocked()||stage!==1||!plants[i])return;selected=i;dose=100;const p=plants[i];routeTo(player,p,.90);update('Bitki seçildi. Görev panelindeki adımları izle.');if(fromScene&&innerWidth<=850)setTimeout(()=>$('details').scrollIntoView({behavior:motionReduced?'instant':'smooth',block:'center'}),120)}
+function inspect(){if(motionLocked()||stage!==1)return;let best=-1,d=2.0;plants.forEach((p,i)=>{let v=Math.hypot(p.pos.x-player.x,p.pos.z-player.z);if(v<d){d=v;best=i}});if(best<0){update('Bir bitkiye biraz daha yaklaş veya adına dokun.');return}selectPlant(best,true)}
+function move(dx,dz){if(motionLocked()||stage!==1)return;player.goal=null;let nx=clamp(player.x+dx,-5.95,5.95),nz=clamp(player.z+dz,-4.12,4.12);if(walkable(nx,player.z))player.x=nx;if(walkable(player.x,nz))player.z=nz;if(dx||dz)player.yaw=Math.atan2(dx,dz);player.moving=!!(dx||dz);player.moveUntil=performance.now()+170}
+function tick(dt){if(!playing||modalOpen||transferring)return;if(stage===1){let x=(keys.arrowright||keys.d?1:0)-(keys.arrowleft||keys.a?1:0),z=(keys.arrowdown||keys.s?1:0)-(keys.arrowup||keys.w?1:0);if(x||z){let d=Math.hypot(x,z);move(x/d*dt*3.25,z/d*dt*3.25)}else if(player.goal&&!watering){follow(player,dt,3.3)}else if(performance.now()>(player.moveUntil||0))player.moving=false}
+ else if(stage===2){let p=plants[targetIndex];if(!p||p.care||p.safe){baby.moving=false;return}if(baby.target!==targetIndex){baby.target=targetIndex;routeTo(baby,p,1.10)}if(baby.goal)follow(baby,dt,1.48);else{baby.moving=false;baby.yaw=Math.atan2(p.pos.x-baby.x,p.pos.z-baby.z)}}
+}
+function makeLabels(){let container=$('labels');container.innerHTML='';let s=document.createElement('div');s.className='safe-tag';s.id='safeTag';s.textContent='GÜVENLİ ALAN';container.append(s);plants.forEach((p,i)=>{let b=document.createElement('button');b.className='plant-tag';b.id='label'+i;b.setAttribute('aria-label',p.name+' bitkisini incele');b.title=p.name;b.onclick=()=>stage===1?selectPlant(i,true):null;container.append(b)})}
+function updateLabels(t){if(!renderer||view!=='game')return;let safe=renderer.project(4.22,3.52,-3.44);$('safeTag').style.left=safe.x+'%';$('safeTag').style.top=safe.y+'%';let small=$('scene').clientWidth<640;plants.forEach((p,i)=>{let a=plantAt(p,t),point=renderer.project(a.x,a.y+.05,a.z+.62*a.scale),el=$('label'+i);if(!el)return;el.style.left=clamp(point.x,7,93)+'%';el.style.top=clamp(point.y,9,94)+'%';el.textContent=small||p.safe?(i+1)+(p.safe?' · ✓':''):p.name;el.className='plant-tag'+(selected===i&&stage===1?' selected':'')+(complete(p)?' completed':'')+(stage===2&&targetIndex===i&&!p.care?' alert':'');el.disabled=stage===2;el.style.opacity='1';el.style.pointerEvents=stage===2?'none':'auto'})}
+function update(message='',warning=false){if(view!=='game')return;const done=plants.filter(complete).length,p=stage===1?plants[selected]:plants[targetIndex];$('xp').textContent=score+' XP';$('progress').textContent=done+' / 5';$('level').textContent='0'+stage;$('guideProgress').textContent=done+'/5';$('taskFill').style.width=(done/5*100)+'%';$('message').textContent=message;$('message').classList.toggle('warning',warning);
+ $('plantTrack').innerHTML=plants.map((q,i)=>'<button class="track-item '+(complete(q)?'done ':'')+((stage===1?selected:targetIndex)===i?'active':'')+'" '+(stage===1?'onclick="selectPlant('+i+',true)"':'disabled')+'>'+(complete(q)?'✓ ':i+1+' · ')+q.name+'</button>').join('');
+ const steps=stage===1?[['Bitkiyi incele','Bitkiye dokun veya E tuşuna bas.',!!p],['Riskini belirle','Kedi ve köpekler için zehirli mi?',!!p?.known],['Güvenliği sağla','Riskli bitkiyi güvenli alana taşı.',!!(p?.known&&(!p.toxic||(p.safe&&p.ack)))],['Toprak nemini ölç','Ölçülü sulama ya da bekletme kararı ver.',!!p?.care]]:[['Bebeği takip et','Bebek sıradaki bitkiye doğru ilerler.',!!p],['Riski değerlendir','Bitkiyi tanı ve güvenli seçeneği işaretle.',!!p?.known],['Koru ve öğren','Riskli bitkiyi taşı ve öğrenme bildirimini onayla.',!!(p?.care&&(!p.toxic||p.ack))]];
+ let current=steps.findIndex(s=>!s[2]);$('missions').innerHTML=steps.map(([name,desc,ok],i)=>'<li class="'+(ok?'checked':current===i?'current':'')+'"><span class="step-dot">'+(ok?'✓':i+1)+'</span><span><b>'+name+'</b>'+desc+'</span></li>').join('');$('missionNote').textContent=stage===1?'Tüm 5 bitkinin güvenlik ve bakım görevleri tamamlanınca ikinci seviye açılır.':'Bebeklerin hiçbir salon bitkisini yemesine izin verme. Beş doğru kararın ardından sınava geçeceksin.';
+ if(done===5){$('selectionStatus').textContent='Tamamlandı';$('sceneHud').innerHTML='<b>✓ Görevler tamamlandı</b><small>Tüm bitkileri başarıyla değerlendirdin.</small>';$('details').innerHTML='<div class="risk-callout"><strong>Seviye '+stage+' tamamlandı!</strong> '+(stage===1?'Şimdi bebek güvenliği görevine geçebilirsin.':'Şimdi 10 soruluk bilgi sınavına geçebilirsin.')+'</div><div class="button-stack"><button class="primary" onclick="'+(stage===1?'newStage(2)':'startQuiz()')+'">Seviye '+(stage+1)+'’e geç →</button></div>';return}
+ if(!p){$('selectionStatus').textContent='Seçim bekleniyor';$('sceneHud').innerHTML='<b>Keşif modu</b><small>Bitkiye dokun veya yaklaşarak E tuşuna bas.</small>';$('details').innerHTML='<div class="selection-empty"><div class="empty-icon">⌕</div><h3>Bir bitki seç</h3><p>Salondaki bitkilere dokunarak incelemeyi başlat.</p></div>';return}
+ $('sceneHud').innerHTML=stage===2?'<b>Bebek yaklaşıyor</b><small>Hedef: '+p.name+'</small>':'<b>'+p.name+'</b><small>'+(watering?'Sulama sürüyor…':complete(p)?'Görev tamamlandı':p.known?'İnceleme aktif':'Riskini sınıflandır')+'</small>';
+ $('selectionStatus').textContent=complete(p)?'Tamamlandı':stage===2?'Müdahale bekliyor':'İnceleme aktif';
+ let html='<div class="plant-heading"><h2>'+p.name+'</h2><em>'+p.latin+'</em></div>';
+ if(stage===2){html+='<p class="question">Bebek bu bitkiye yaklaşıyor. Ne yapmalısın?</p><div class="button-stack"><button class="danger" '+(p.care||modalOpen?'disabled':'')+' onclick="catDecision(true)">Hayır, dokunma! Güvenli alana taşı</button><button class="outline" '+(p.care||modalOpen?'disabled':'')+' onclick="catDecision(false)">Zehirli değil</button></div><p class="watering-method">Her bitkiye yaklaşınca doğru müdahaleyi seç. Bebek bitkiyi yemeden durur.</p>';$('details').innerHTML=html;return}
+ if(!p.known)html+='<p class="question">Bu bitki kedi ve köpekler için zehirli mi?</p><div class="button-stack"><button class="danger" onclick="guess(true)">Zehirli</button><button class="outline" onclick="guess(false)">Zehirli değil</button></div>';
+ else{html+='<div class="risk-callout '+(p.toxic?'red':'')+'"><strong>'+(p.toxic?'⚠ Riskli bitki':'✓ Genel olarak toksik değil')+'</strong>'+p.info+'</div>';if(p.toxic&&!p.safe)html+='<div class="button-stack"><button class="danger" onclick="protect()">Güvenli alana taşı　→</button></div>';
+ else if(p.toxic&&!p.ack)html+='<div class="button-stack"><button class="danger" onclick="showDanger(plants[selected])">Öğrenme bildirimini onayla</button></div>';
+ else{if(p.safe)html+='<p class="watering-method">✓ Güvenli alanda · Risk bildirimi onaylandı.</p>';html+=sensorHtml(p)}
+ }$('details').innerHTML=html;
+}
+function guess(value){const p=plants[selected];if(motionLocked()||!p||p.known)return;if(value!==p.toxic){update('Bu seçim doğru değil. Bitkinin özelliklerini düşün ve tekrar dene.',true);return}p.known=true;score+=20;update('Doğru tespit! +20 XP')}
+function placeSafe(p){if(p.safe)return;let slot=plants.filter(q=>q.safe).length;if(slot>=safePositions.length)return;p.transfer={from:{...p.pos},start:performance.now()};p.pos={...safePositions[slot],scale:.60};p.safe=true}
+function protect(){let p=plants[selected];if(motionLocked()||!p?.known||!p.toxic||p.safe)return;placeSafe(p);score+=15;update('Bitki güvenli alana taşınıyor.');finishTransfer(p)}
+function finishTransfer(p){transferring=true;setTimeout(()=>{transferring=false;showDanger(p)},motionReduced?30:690)}
+function showDanger(p){if(!p||p.ack||modalOpen||transferring)return;openModal('Dikkat — tehlikeli bitki!',p.name+' güvenli alana taşındı.','Evet, öğrendim',p.info+' Bu bitkinin tehlikeli olduğunu öğrendin mi?',()=>{p.ack=true;if(stage===2){p.care=true;score+=20;advanceBaby();update('Güvenlik müdahalesi tamamlandı. +20 XP')}else{update('Güvenlik görevi tamamlandı. +15 XP')}},true)}
+function advanceBaby(){targetIndex=plants.findIndex(p=>!p.care);if(targetIndex>=0){baby.moving=false}}
+function catDecision(stop){let p=plants[targetIndex];if(motionLocked()||stage!==2||!p||p.care)return;if(stop!==p.toxic){update('Tekrar düşün. '+p.info,true);return}p.known=true;if(stop){placeSafe(p);update('Bitki güvenli alana taşınıyor.');finishTransfer(p)}else{p.care=true;score+=20;advanceBaby();update('Doğru! Zehirli değil, ancak bebeğin bitkiyi ağzına almasına izin verme. +20 XP')}}
+function openModal(title,lead,button,detail,callback,danger=true,cancel=false){modalOpen=true;modalCallback=callback;Object.keys(keys).forEach(k=>delete keys[k]);$('modal').classList.toggle('neutral',!danger);$('modalIcon').textContent=danger?'!':'✓';$('modalTitle').textContent=title;$('modalBody').innerHTML='<h3>'+lead+'</h3>'+(detail?'<p>'+detail+'</p>':'')+(danger?'<div class="success-note">Bitki güvenli alanda. Çocukların ve evcil hayvanların erişemeyeceği konumda tutulmalıdır.</div>':'')+'<div class="button-stack"><button id="modalConfirm" class="'+(danger?'danger':'primary')+'">'+button+'</button>'+(cancel?'<button class="outline" id="modalCancel">Vazgeç</button>':'')+'</div>';$('overlay').classList.remove('hidden');$('modalConfirm').onclick=()=>{let fn=modalCallback;closeModal();if(fn)fn()};if(cancel)$('modalCancel').onclick=closeModal;$('modalConfirm').focus()}
+function closeModal(){modalOpen=false;modalCallback=null;$('overlay').classList.add('hidden')}
+function band(p){return[clamp(p.target-3,0,100),clamp(p.target+8,0,100)]}
+function sensorHtml(p){let [lo,hi]=band(p),status=p.moist<lo?'KURU':p.moist>hi?'FAZLA NEMLİ':'UYGUN',wet=p.moist>=lo,initialWet=p.moist>hi&&p.used===0,busy=!!watering;
+ let html='<div class="sensor-card"><div class="sensor-title">Toprak nem sensörü <span>'+status+'</span></div><div class="sensor-value"><strong>%'+p.moist+'</strong><span>Hedef %'+lo+'–'+hi+'</span></div><div class="meter" role="meter" aria-label="Toprak nemi" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+p.moist+'"><div class="fill" style="width:'+p.moist+'%"></div><div class="range" style="left:'+lo+'%;width:'+(hi-lo)+'%"></div></div><div class="scale"><span>Kuru · %0</span><span>%100 · Islak</span></div>';
+ if(p.care)return html+'<div class="risk-callout"><strong>✓ Bakım tamamlandı</strong>Toprak nemi değerlendirildi. Toplam verilen su: '+p.used+' ml.</div></div>';
+ html+='<p class="watering-method">Suyu doğrudan toprağa, ölçülü dozlarla ver. Yeşil bant simülasyondaki hedef nem aralığını gösterir.</p>';
+ if(!wet){html+='<div class="doses" aria-label="Su miktarı">'+[50,100,150].map(v=>'<button '+(busy?'disabled ':'')+'class="'+(dose===v?'selected':'')+'" onclick="setDose('+v+')">'+v+' ml</button>').join('')+'</div><div class="button-stack"><button class="water-button '+(busy?'busy':'')+'" '+(busy?'disabled':'')+' onclick="water()">'+(busy?'Toprağa su veriliyor…':'Sula · '+dose+' ml')+'</button><button class="outline" '+(busy?'disabled':'')+' onclick="skipWater()">Sulama gerekmiyor</button></div>'}
+ else if(p.moist>hi&&!initialWet)html+='<div class="risk-callout red"><strong>Fazla su verildi</strong>Yeni su ekleme. Simülasyonda drenajı kontrol ederek nemi uygun aralığa indir.</div><div class="button-stack"><button class="outline" onclick="drain()">Drenajı kontrol et</button></div>';
+ else html+='<div class="risk-callout"><strong>'+(initialWet?'Toprak fazla nemli':'Nem hedef aralığında')+'</strong>'+(initialWet?'Sulama yapma, toprağın kurumasını bekle.':'Daha fazla su vermene gerek yok.')+'</div><div class="button-stack"><button class="primary" onclick="skipWater()">'+(p.used===0?'Sulama gerekmiyor · Tamamla':'Bakımı tamamla')+'</button></div>';
+ return html+'<div class="water-summary"><span>Verilen su: '+p.used+' ml</span><span>Simülasyon ölçümü</span></div></div>'
+}
+function setDose(v){if(watering||modalOpen)return;dose=v;update()}
+function water(){let p=plants[selected];if(motionLocked()||!p?.known||p.care||(p.toxic&&(!p.safe||!p.ack)))return;let [lo,hi]=band(p);if(p.moist>=lo){update('Toprak yeterince nemli. Sulamayı durdur.',true);return}let next=p.moist+dose/10;if(next>hi){update('Bu doz fazla olabilir. Daha küçük bir doz seç.',true);return}player.goal=null;player.moving=false;let dx=p.pos.x-player.x,dz=p.pos.z-player.z;player.yaw=Math.atan2(dx,dz);let selectedDose=dose;watering={p,start:performance.now(),dose:selectedDose,timer:setTimeout(()=>{let w=watering;if(!w)return;watering=null;p.moist=clamp(p.moist+selectedDose/10,0,100);p.used+=selectedDose;update(p.moist>=lo?'Nem hedef aralığına ulaştı. Bakımı tamamla.':'Su toprağa ulaştı. Nem sensörünü yeniden kontrol et.')},1100)};update('Ölçülü sulama uygulanıyor…')}
+function stopPour(){if(watering){clearTimeout(watering.timer);watering=null}}
+function skipWater(){let p=plants[selected];if(motionLocked()||!p?.known||p.care||(p.toxic&&(!p.safe||!p.ack)))return;let [lo,hi]=band(p);if(p.moist<lo){update('Toprak kuru. Ölçülü sulama yapman gerekiyor.',true);return}if(p.moist>hi&&p.used>0){update('Önce drenajı kontrol et.',true);return}p.care=true;score+=15;update('Bakım kararı doğru! +15 XP')}
+function drain(){let p=plants[selected];if(motionLocked()||!p||p.moist<=band(p)[1]||!p.used)return;p.moist=p.target;update('Drenaj kontrol edildi. Nem hedef aralığında.')}
+function startQuiz(){stage=3;quiz=[...allPlants];for(let i=quiz.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[quiz[i],quiz[j]]=[quiz[j],quiz[i]]}qi=0;quizScore=0;answers=[];locked=false;show('quiz');renderQuiz()}
+function renderQuiz(){let p=quiz[qi];locked=false;$('quizName').textContent=p.name;$('quizLatin').textContent=p.latin;$('quizContext').textContent=p.type<5?'Kedi ve köpekler için değerlendirme':'İnsanlar için değerlendirme';$('quizQuestion').textContent=p.type<5?'Bu bitki kedi ve köpekler için zehirli mi?':'Bu bitki insanlar için zehirli mi?';$('quizProgress').textContent='Soru '+(qi+1)+' / '+quiz.length+' · '+quizScore+' puan';$('quizFill').style.width=qi/quiz.length*100+'%';$('quizFeedback').classList.add('hidden');$('quizNext').classList.add('hidden');document.querySelectorAll('.quizAnswer').forEach(b=>b.disabled=false)}
+function quizAnswer(v){if(locked||view!=='quiz')return;locked=true;let p=quiz[qi],ok=v===p.toxic;quizScore+=ok?10:-5;answers.push({p,ok});$('quizProgress').textContent='Soru '+(qi+1)+' / '+quiz.length+' · '+quizScore+' puan';$('quizFill').style.width=(qi+1)/quiz.length*100+'%';$('quizFeedback').textContent=(ok?'Doğru! +10 puan. ':'Yanlış! −5 puan. ')+p.info;$('quizFeedback').classList.remove('hidden');$('quizFeedback').classList.toggle('wrong',!ok);$('quizNext').classList.remove('hidden');$('quizNext').textContent=qi===quiz.length-1?'Öğrenme raporuna geç →':'Sonraki soru →';document.querySelectorAll('.quizAnswer').forEach(b=>b.disabled=true)}
+function quizNext(){if(!locked)return;if(++qi<quiz.length){renderQuiz();return}let correct=answers.filter(a=>a.ok).length;$('finalScore').textContent=quizScore+' / 100';$('resultStats').innerHTML='<b>'+correct+' doğru · '+(10-correct)+' yanlış</b><br><small>Simülasyon deneyimi: '+score+' XP</small>';$('summary').innerHTML=answers.map(({p,ok})=>'<article class="review-row"><div class="result-icon '+(ok?'':'bad')+'">'+(ok?'✓':'×')+'</div><div><h3>'+p.name+'</h3><p><strong>'+(p.toxic?'Zehirli':'Genel olarak toksik değil')+'</strong> · '+p.info+'</p></div></article>').join('');show('win')}
+const room=$('room');
+room.addEventListener('pointerup',e=>{if(motionLocked()||stage!==1||!renderer)return;let r=room.getBoundingClientRect(),x=(e.clientX-r.left)*100/r.width,y=(e.clientY-r.top)*100/r.height,idx=-1,best=Infinity;plants.forEach((p,i)=>{let a=p.pos,base=renderer.project(a.x,a.y+.1,a.z),top=renderer.project(a.x,a.y+2.25*a.scale,a.z),width=Math.abs(top.y-base.y)*.60+2,cx=(base.x+top.x)*.5;if(Math.abs(x-cx)<width&&y>=Math.min(top.y,base.y)-2&&y<=Math.max(top.y,base.y)+4){let d=Math.hypot(x-cx,y-(base.y+top.y)*.5);if(d<best){idx=i;best=d}}});if(idx>=0)selectPlant(idx,true)});
+document.addEventListener('keydown',e=>{if(modalOpen){if(e.key==='Tab'){let f=[...$('modal').querySelectorAll('button:not(:disabled)')];if(f.length===1){e.preventDefault();f[0].focus()}else if(e.shiftKey&&document.activeElement===f[0]){e.preventDefault();f.at(-1).focus()}else if(!e.shiftKey&&document.activeElement===f.at(-1)){e.preventDefault();f[0].focus()}}return}if(motionLocked()||/INPUT|TEXTAREA|BUTTON/.test(e.target.tagName))return;let k=e.key.toLowerCase();if(['arrowup','arrowdown','arrowleft','arrowright','w','a','s','d','e'].includes(k)){e.preventDefault();keys[k]=true;if(k==='e'&&!e.repeat)inspect()}});
+document.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);window.addEventListener('blur',()=>Object.keys(keys).forEach(k=>delete keys[k]));
+function renderScene(ms){let t=motionReduced?0:ms/1000,r=room.getBoundingClientRect(),aspect=r.width/r.height;if(!(aspect>0))return;
+ if(view==='quiz'){renderer.begin([4.1,3.25,6.1],[0,1.12,0],.45);cyl([0,-.10,0],[2.3,.18,2.3],'#d6dacf');plantModel(quiz[qi],{x:0,z:0,y:0,scale:1},t,true);return}
+ let fit=Math.max(1,1.28/aspect),focus=[0,.95,-.25],eye=[2.85*fit,9.1*fit,14.7*fit];renderer.begin(eye,focus,.79);if(!roomBaked)bakeRoom();renderer.draw('roomBaked',I,'#ffffff');
+ let shown=view==='menu'?menuPlants:plants;
+ shown.forEach((p,i)=>{let a=plantAt(p,ms);if(a.y===0)shadow(a.x,a.z,.54,.03,.11);plantModel(p,a,t,view==='game'&&(stage===1?selected===i:targetIndex===i&&!p.care))});
+ if(view==='menu'){humanModel(.9,2.68,.55,t,false,false);catModel(t)}else if(stage===1){humanModel(player.x,player.z,player.yaw,t,player.moving,!!watering);catModel(t);if(watering)wateringModel(watering.p,t)}else{babyModel(t)}
+ if(view==='game')updateLabels(ms)
+}
+let roomBaked=false;
+function bakeRoom(){let v=[],draw=renderer.draw;renderer.draw=(name,m,col,alpha)=>{if(alpha<1)return;let c=typeof col==='string'?rgb(col):col,a=renderer.meshes[name].verts;let nmat=[];for(let i=0;i<3;i++){let x=m[i*4],y=m[i*4+1],z=m[i*4+2],s=x*x+y*y+z*z||1;nmat.push(x/s,y/s,z/s)}for(let i=0;i<a.length;i+=9){let q=M.point(m,[a[i],a[i+1],a[i+2]]),nx=a[i+3],ny=a[i+4],nz=a[i+5],n=V.norm([nmat[0]*nx+nmat[3]*ny+nmat[6]*nz,nmat[1]*nx+nmat[4]*ny+nmat[7]*nz,nmat[2]*nx+nmat[5]*ny+nmat[8]*nz]);v.push(q[0],q[1],q[2],...n,a[i+6]*c[0],a[i+7]*c[1],a[i+8]*c[2])}};try{roomModel()}finally{renderer.draw=draw}renderer.mesh('roomBaked',v);renderer.meshes.roomBaked.verts=null;renderer.bound=null;roomBaked=true}
+const menuPlants=initPlants(1);
+function fallback(){if(!renderFailed)return;let el=$('sceneHud');el.innerHTML='<b>3D görüntü kullanılamıyor</b><small>Görevleri aşağıdaki bitki seçeneklerinden tamamlayabilirsin.</small>'}
+function frame(ms){const dt=Math.min(.06,(ms-lastTime)/1000||.016);lastTime=ms;tick(dt);if(renderer&&['game','menu','quiz'].includes(view)&&ms-(frame.last||0)>34){frame.last=ms;try{renderScene(ms)}catch(e){console.error(e);renderer=null;renderFailed=true;fallback()}}requestAnimationFrame(frame)}
+room.addEventListener('webglcontextlost',e=>{e.preventDefault();renderer=null;renderFailed=true;fallback()});
+plants=initPlants(1);show('menu');fallback();requestAnimationFrame(frame);
 </script>
-<style>
-#bai-toggle{position:fixed;bottom:16px;right:16px;z-index:100;box-shadow:0 4px 20px #0006}
-#bai{position:fixed;bottom:78px;right:16px;width:min(390px,calc(100vw - 32px));max-height:calc(100dvh - 100px);overflow:auto;background:#17382d;border:1px solid #91aa82;border-radius:18px;padding:16px;z-index:101;box-shadow:0 10px 40px #0008}
-#bai header{display:flex;align-items:center;justify-content:space-between}
-#bai-log{height:230px;max-height:30vh;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:8px 0}
-#bai-log p{margin:0;padding:10px;border-radius:12px;background:#315545;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
-#bai-log .bai-user{background:#496c50;align-self:flex-end}
-#bai form{display:flex;gap:4px}#bai input{min-width:0;flex:1;padding:10px;border-radius:8px;border:1px solid #91aa82;font-size:16px}
-#bai button{padding:8px;font-size:13px}#bai a{color:#d9e7b7}
-</style>
 <button id="bai-toggle" class="gold" aria-controls="bai" aria-expanded="false">🌿 BitkiAI</button>
 <aside id="bai" class="hidden" aria-label="BitkiAI bitki asistanı">
 <header><div><strong>🌿 BitkiAI</strong><br><small>Yapay zekâ destekli bitki asistanı</small></div><button id="bai-close" aria-label="Kapat">✕</button></header>
@@ -662,7 +363,7 @@ let last=-1;
 function add(t,user=false){const p=document.createElement('p');p.textContent=t;if(user)p.className='bai-user';log.append(p);log.scrollTop=log.scrollHeight;}
 function answer(q){const n=norm(q);
 if(/(yedi|isirdi|cignedi|yuttu|kusuyor|zehirlendi|nefes)/.test(n))return 'Gerçek bir zehirlenme şüphesi varsa bitkiyi uzaklaştır ve hemen veterinerle iletişime geç. Kendi başına kusturma. Bitkinin fotoğrafını veya adını veterinere göster.';
-if(/oyun|ipucu|gorev|xp/.test(n)){const p=plants[selected];return p?'Seçili bitki: '+p.name+'. '+(!p.known?'Önce toksisite sorusunu yanıtla.':p.toxic&&!p.safe?'Güvenli alana taşı.':p.care?'Bakım tamamlandı.':'Oyun nemi %'+p.moist+', hedef %'+p.target+'. Buna göre sulama kararı ver.'):'Bitkiye yaklaş, E tuşuna bas veya bitkiye tıkla. Toksisiteyi belirle, gerekiyorsa güvenli alana taşı ve nem görevini tamamla.';}
+if(/oyun|ipucu|gorev|xp/.test(n)){const p=stage===2?plants[targetIndex]:plants[selected];return p?'Seçili bitki: '+p.name+'. '+(!p.known?'Önce toksisite sorusunu yanıtla.':p.toxic&&!p.safe?'Güvenli alana taşı.':p.care?'Bakım tamamlandı.':'Oyun nemi %'+p.moist+', hedef %'+p.target+'. Nem sensörünü kontrol et ve ölçülü doz kullan.'):'Bitkiye yaklaş, E tuşuna bas veya bitkiye tıkla. Toksisiteyi belirle, gerekiyorsa güvenli alana taşı ve nem görevini tamamla.';}
 if(/hangi bitki|bitki listesi|bitkiler neler/.test(n))return data.map(p=>p.name).join(', ')+'. Bunlardan birini sorabilirsin.';
 let i=care.findIndex(c=>c[0].split('|').some(a=>n.includes(a)));
 if(i<0 && /^(peki |bu bitki |o bitki |nasil |ne kadar |sulama|isik|toprak|zehirli mi|bilimsel adi)/.test(n))i=last>=0?last:(plants[selected]?.type<5?plants[selected].type:-1);
@@ -684,5 +385,5 @@ panel.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();ope
 add('Merhaba! Ben BitkiAI. Bitki bakımı, evcil hayvan güvenliği ve oyun hakkında soru sorabilirsin.');
 })();
 </script>
-</body>
-</html>
+
+</body></html>
