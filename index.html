@@ -141,7 +141,7 @@ small{color:#b5cbb6}
  <button class="gold" onclick="start()">▶ Maceraya Başla</button>
  <button onclick="show('help')">🎮 Nasıl Oynanır?</button>
  <button onclick="openGuide()">📖 Bitki Ansiklopedisi</button>
- <small>Eğitici macera oyunu • Sürüm 4.3</small>
+ <small>Eğitici macera oyunu • Sürüm 4.4</small>
 </section>
 
 <section id="help" class="menu hidden">
@@ -236,8 +236,35 @@ const data2=[
 ].map((p,i)=>({...p,x:data[i].x,y:i===1?155:data[i].y,moist:40,target:40}));
 const allPlants=[...data,...data2];
 let stage=1,cat={x:510,y:435},targetIndex=-1,quiz=[],qi=0,quizScore=0,answers=[],locked=false;
+// Level-one cat patrols the open floor in front of the coffee table; level-two baby is unchanged.
+const roomCatRoute=[[545,425],[545,470],[475,493],[325,493],[255,470],[255,425],[255,460],[325,466],[475,466],[545,460]];
+let roomCat={x:510,y:475,next:1,facing:1,last:0,pause:0,walkPhase:0,moving:false,blocked:0};
+function resetRoomCat(){roomCat={x:510,y:475,next:1,facing:1,last:0,pause:0,walkPhase:0,moving:false,blocked:0};}
+function roomCatStep(now=performance.now()){
+ const c=roomCat;
+ if(!c.last){c.last=now;return}
+ const dt=Math.max(0,Math.min(.055,(now-c.last)/1000));c.last=now;
+ if(c.pause>0){c.pause=Math.max(0,c.pause-dt);c.moving=false;return}
+ const [tx,ty]=roomCatRoute[c.next],dx=tx-c.x,dy=ty-c.y,dist=Math.hypot(dx,dy);
+ if(dist<1.3){c.next=(c.next+1)%roomCatRoute.length;c.moving=false;c.blocked=0;if(c.next===1||c.next===6)c.pause=.65;return}
+ const step=Math.min(38*dt,dist),a=Math.atan2(dy,dx);
+ const px=player.x,py=player.y+26,oldGap=Math.hypot(c.x-px,c.y-py);
+ // Pause or turn away if the player approaches the cat.
+ let choice=null;
+ for(const offset of [0,.7,-.7,1.3,-1.3,Math.PI]){
+  const angle=a+offset,nx=c.x+Math.cos(angle)*step,ny=c.y+Math.sin(angle)*step;
+  if(nx<252||nx>548||ny<420||ny>500||(ny<460&&nx>266&&nx<539))continue;
+  const gap=Math.hypot(nx-px,ny-py);
+  if(gap<52&&gap<oldGap-.05)continue;
+  choice={nx,ny};break;
+ }
+ if(!choice){c.moving=false;c.blocked+=dt;if(c.blocked>1){c.next=(c.next+1)%roomCatRoute.length;c.blocked=0;c.pause=.35}return}
+ c.blocked=0;const mx=choice.nx-c.x;c.x=choice.nx;c.y=choice.ny;
+ if(Math.abs(mx)>.12)c.facing=mx>0?1:-1;
+ c.walkPhase+=step*.22;c.moving=step>.01;
+}
 function newStage(n){
- stage=n;selected=-1;particles=[];player={x:400,y:390};cat={x:510,y:435};targetIndex=-1;
+ stage=n;selected=-1;particles=[];player={x:400,y:390};cat={x:510,y:435};targetIndex=-1;resetRoomCat();
  plants=(n===1?data:data2).map(p=>({...p,known:false,safe:false,care:false}));
  document.getElementById('chapter').textContent=n===1?'BÖLÜM 01 — EVDEKİ GİZLİ TEHLİKE':'BÖLÜM 02 — BEBEĞİ KORU';
  show('game');update();
@@ -382,20 +409,29 @@ function drawRoom(){
  rect(380,320,40,22,'#f2e8ce');line(400,320,400,342,'#9a876c',2);
  rounded(532,8,260,190,10,"#e9d5bd");rounded(532,8,260,30,8,"#a52e35");text("GÜVENLİ ALAN",662,28,15,"#ffffff");for(let j=0;j<3;j++){rounded(537+j*86,42,78,148,7,"#f5e8d5");}line(536,193,788,193,"#a52e35",3);
  if(stage===2){drawBaby();return;}
- // Photorealistic cutout, with a soft floor shadow, replaces the original drawn cat.
+ drawRoomCat();
+
+}
+
+// Keep the photographic tabby, with directional mirroring, a soft walking bob and floor shadow.
+function drawRoomCat(){
+ const c=roomCat, bob=c.moving?Math.abs(Math.sin(c.walkPhase))*1.9:0,lean=c.moving?Math.sin(c.walkPhase)*.012:0;
+ ellipse(c.x,c.y,40,7,'#59412e42');
+ ctx.save();ctx.translate(c.x,c.y-bob);
+ // Original sprite faces left, mirror it when the cat walks right.
+ ctx.scale(c.facing>0?-1:1,1);ctx.rotate(lean);
  if(realisticCat.complete&&realisticCat.naturalWidth){
-  ellipse(510,435,40,7,'#59412e45');
-  ctx.save();ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+  ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
   const w=105,h=w*realisticCat.naturalHeight/realisticCat.naturalWidth;
-  ctx.drawImage(realisticCat,510-w/2,435-h,w,h);ctx.restore();return;
+  ctx.drawImage(realisticCat,-w/2,-h,w,h);
+ }else{
+  const g=ctx.createLinearGradient(-24,-44,24,0);g.addColorStop(0,'#f1c58a');g.addColorStop(1,'#b77942');
+  ctx.lineCap='round';ctx.beginPath();ctx.moveTo(17,-13);ctx.quadraticCurveTo(43,-20,34,-39);ctx.strokeStyle='#bd8048';ctx.lineWidth=8;ctx.stroke();
+  ellipse(0,-15,24,15,g);ellipse(-20,-30,15,15,g);
+  ctx.fillStyle='#d6a06a';ctx.beginPath();ctx.moveTo(-33,-38);ctx.lineTo(-33,-55);ctx.lineTo(-20,-43);ctx.lineTo(-7,-55);ctx.lineTo(-6,-36);ctx.fill();
+  for(let k=0;k<3;k++)line(-6+k*5,-25,-3+k*5,-18,'#a86b3b',2);
+  ellipse(-25,-30,2,3,'#35452d');ellipse(-15,-30,2,3,'#35452d');ellipse(-20,-24,2,1.5,'#965b52');
  }
- ctx.save();
- ellipse(510,435,28,8,'#72563b45');ctx.beginPath();ctx.moveTo(527,421);ctx.quadraticCurveTo(550,416,543,398);ctx.strokeStyle='#bd8048';ctx.lineWidth=8;ctx.lineCap='round';ctx.stroke();ctx.lineCap='butt';
- ellipse(510,420,24,15,g(490,405,530,435,[[0,'#f1c58a'],[1,'#b77942']]));ellipse(490,405,15,15,g(475,390,505,420,[[0,'#f5d19d'],[1,'#c68d52']]));
- ctx.fillStyle='#d6a06a';ctx.beginPath();ctx.moveTo(477,397);ctx.lineTo(477,380);ctx.lineTo(490,392);ctx.lineTo(503,380);ctx.lineTo(504,399);ctx.fill();
- for(let k=0;k<3;k++){line(504+k*5,410,507+k*5,417,'#a86b3b',2);}
- ellipse(485,405,2,3,'#35452d');ellipse(495,405,2,3,'#35452d');ellipse(490,411,2,1.5,'#965b52');
- for(let k=0;k<3;k++){line(485,411+k,473,408+k*3,'#f9e8cc',.7);line(495,411+k,507,408+k*3,'#f9e8cc',.7);}
  ctx.restore();
 }
 
@@ -511,7 +547,7 @@ function plantObjectBounds(p){
 function actorObstacles(){
  const ar=[{x:player.x-35,y:player.y-91,w:70,h:123}];
  if(stage===2)ar.push({x:cat.x-43,y:cat.y-66,w:86,h:77});
- else ar.push({x:454,y:359,w:112,h:86});
+ else ar.push({x:roomCat.x-56,y:roomCat.y-76,w:112,h:86});
  return ar;
 }
 function makeLabel(p,lines,font,padX=8,padY=4,lineH=16){
@@ -858,7 +894,7 @@ function loop(){
   if(keys.arrowright||keys.d)move(3,0);
   if(keys.arrowup||keys.w)move(0,-3);
   if(keys.arrowdown||keys.s)move(0,3);
-  if(stage===2)catStep();
+  if(stage===2)catStep();else roomCatStep();
   drawRoom();
   plants.forEach(drawPlant);
   drawPlayer();
